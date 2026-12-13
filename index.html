@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Ôn thi Học kì 1 — Vật lí 10 (Đề kiểm tra 45 phút)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-bg: #e6f4ed;
+      --warning: #b56500;
+      --warning-bg: #fff6e5;
+      --error-bg: #fdf1ef;
+      --focus: #162e51;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 var(--on-primary-container);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Top index bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: var(--space-sm) 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font: 700 0.9375rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--positive {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--on-surface);
+    }
+    .button--positive:hover:not(:disabled) {
+      background: var(--primary);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Score / Summary Inset Panel */
+    .score-banner {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .score-banner.is-visible {
+      display: flex;
+    }
+    .score-headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .score-value {
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .score-part-item {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline confirmation / notice */
+    .inline-notice {
+      border-left: 5px solid var(--warning);
+      background: var(--warning-bg);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .inline-notice.is-visible { display: block; }
+
+    /* Section / Part Headers */
+    .exam-part {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+    }
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+    }
+    .part-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .part-subtitle {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Question Cards (Flat, hairline separated) */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-block {
+      padding: var(--space-md) 0 var(--space-lg) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-block:last-child {
+      border-bottom: 0;
+    }
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-label {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .question-points {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .question-stem {
+      font-size: var(--body-size);
+      max-width: 70ch;
+    }
+    .question-stem p { margin: 0 0 var(--space-sm) 0; }
+    .question-stem p:last-child { margin-bottom: 0; }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--outline-variant);
+      padding: var(--space-md);
+      max-width: 520px;
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+    }
+    .diagram-caption {
+      margin-top: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Part I: MCQ Options */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-item:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .option-item.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .option-item.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .option-item.is-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+    .option-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .option-letter {
+      font-weight: 800;
+      min-width: 1.4rem;
+    }
+
+    /* Part II: True/False table */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tf-table th, .tf-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .tf-table th {
+      font-weight: 700;
+      font-size: 0.875rem;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+    .tf-table th.tf-col, .tf-table td.tf-col {
+      width: 72px;
+      text-align: center;
+    }
+    .tf-choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      min-height: 40px;
+      padding: 0 var(--space-sm);
+      border: 2px solid var(--outline);
+      background: var(--background);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .tf-choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .tf-choice-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tf-row.is-correct {
+      background: var(--positive-bg);
+    }
+    .tf-row.is-wrong {
+      background: var(--error-bg);
+    }
+
+    /* Part III & IV Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 440px;
+    }
+    .field-group--wide {
+      max-width: 100%;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .text-input {
+      min-height: 44px;
+      max-width: 240px;
+      font-variant-numeric: tabular-nums;
+    }
+    .text-area {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .unit-suffix {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .field-group.is-correct .text-input {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .field-group.is-wrong {
+      border-left: 5px solid var(--error);
+      padding-left: var(--space-sm);
+    }
+    .field-group.is-wrong .text-input {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Solution Callout */
+    .solution-box {
+      display: none;
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .solution-box.is-visible {
+      display: block;
+    }
+    .solution-status {
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+    }
+    .solution-status--correct { color: var(--positive); }
+    .solution-status--wrong { color: var(--error); }
+    .solution-status--info { color: var(--primary); }
+
+    /* Sidebar Navigator & Timer */
+    .sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sidebar-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sidebar-panel-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .timer-display.is-low {
+      color: var(--error);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+    }
+    .nav-pill.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .nav-pill.is-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .nav-pill.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+    }
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        order: -1;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-md);
+      }
+      .tf-table th.tf-col, .tf-table td.tf-col {
+        width: 56px;
+      }
+      .mcq-options {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column">
+      <header>
+        <div class="index-header">
+          <span>VẬT LÍ 10 • HỌC KÌ 1</span>
+          <span class="status-tag" id="exam-code-badge">ĐỀ SỐ #01</span>
+        </div>
+        <h1>Đề ôn tập kiểm tra cuối học kì 1 — Vật lí 10</h1>
+        <p class="lede">
+          Đề thi thử thời lượng 45 phút gồm 4 phần (Trắc nghiệm nhiều lựa chọn, Đúng/Sai, Trả lời ngắn và Tự luận tính toán). Nhấn <strong>Tạo đề mới ngẫu nhiên</strong> để sinh đề mới với dữ liệu và bài toán được biến đổi.
+        </p>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="button" id="btn-new-exam" onclick="handleNewExam(this)">
+              Tạo đề mới ngẫu nhiên
+            </button>
+            <button type="button" class="button button--positive" id="btn-submit" onclick="handleSubmitExam()">
+              Nộp bài &amp; Chấm điểm
+            </button>
+            <button type="button" class="button button--secondary" id="btn-toggle-solutions" onclick="handleToggleSolutions()">
+              Hiện lời giải chi tiết
+            </button>
+            <button type="button" class="button button--secondary" id="btn-reset" onclick="handleResetAnswers(this)">
+              Làm lại đề này
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="inline-notice" id="inline-notice" role="status"></div>
+
+      <section class="score-banner" id="score-banner" aria-live="polite">
+        <div class="score-headline">
+          <span class="score-value" id="total-score-text">0,00 / 10,00 điểm</span>
+          <span id="score-feedback-text"></span>
+        </div>
+        <div class="score-breakdown" id="score-breakdown"></div>
+      </section>
+
+      <div id="exam-container"></div>
+
+      <footer class="footer-note">
+        Nguồn nội dung: Hệ thống câu hỏi và bài tập ôn tập Vật lí 10 (Chương I Mở đầu, Chương II Động học, Chương III Động lực học). Quy ước số thập phân dùng dấu phẩy (,) và phép nhân dùng dấu chấm (·).
+      </footer>
+    </main>
+
+    <aside class="sidebar" aria-label="Bảng điều khiển làm bài">
+      <div class="sidebar-panel">
+        <span class="sidebar-panel-label">Thời gian làm bài (45 phút)</span>
+        <div class="timer-display" id="timer-display">45:00</div>
+        <div class="toolbar-group">
+          <button type="button" class="button button--secondary" id="btn-timer-toggle" onclick="toggleTimer()">
+            Tạm dừng
+          </button>
+          <button type="button" class="button button--secondary" onclick="resetTimer()">
+            Đặt lại 45:00
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-panel">
+        <span class="sidebar-panel-label">Tiến độ trả lời (<span id="progress-count">0/21</span>)</span>
+        <div class="nav-grid" id="nav-grid"></div>
+      </div>
+
+      <div class="sidebar-panel">
+        <span class="sidebar-panel-label">Lịch sử các lượt nộp bài</span>
+        <div class="history-list" id="history-list">
+          <span style="color: var(--on-surface-variant);">Chưa có lượt nộp bài nào.</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. UTILITY FUNCTIONS & VIETNAMESE NUMBER FORMATTING
+    // =========================================================================
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return function() {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function pickRandom(arr, rng) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    function fmtVN(num, decimals) {
+      if (typeof decimals === 'number') {
+        const fixed = Number(num.toFixed(decimals));
+        return String(fixed).replace('.', ',');
+      }
+      const rounded = Math.round(num * 1000) / 1000;
+      return String(rounded).replace('.', ',');
+    }
+
+    function parseVNNumber(raw) {
+      if (!raw || typeof raw !== 'string') return NaN;
+      const cleaned = raw.trim().replace(/\s+/g, '').replace(',', '.');
+      if (cleaned === '') return NaN;
+      return Number(cleaned);
+    }
+
+    function nearlyEqual(a, b, tol) {
+      if (Number.isNaN(a) || Number.isNaN(b)) return false;
+      return Math.abs(a - b) <= (tol || 0.05);
+    }
+
+    // =========================================================================
+    // 2. SVG DIAGRAM GENERATORS (SHARP, LABELED, DYNAMICALLY PARAMETERIZED)
+    // =========================================================================
+    function buildSafetySymbolSVG(kind) {
+      if (kind === 'dc') {
+        return `<svg viewBox="0 0 360 130" role="img" aria-label="Kí hiệu dòng điện một chiều và xoay chiều">
+          <rect x="20" y="16" width="145" height="96" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="92" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">Kí hiệu 1</text>
+          <text x="92" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="var(--primary)">DC / —</text>
+          <text x="92" y="98" text-anchor="middle" font-size="12" fill="var(--on-surface)">Cực âm (−), cực dương (+)</text>
+
+          <rect x="195" y="16" width="145" height="96" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="267" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">Kí hiệu 2</text>
+          <text x="267" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="var(--data-2)">AC / ~</text>
+          <text x="267" y="98" text-anchor="middle" font-size="12" fill="var(--on-surface)">Nguồn xoay chiều</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 360 140" role="img" aria-label="Biển cảnh báo an toàn phòng thí nghiệm">
+        <polygon points="180,16 250,124 110,124" fill="var(--warning-bg)" stroke="var(--on-surface)" stroke-width="3"/>
+        <text x="180" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="var(--on-surface)">!</text>
+        <text x="180" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">CHÚ Ý AN TOÀN</text>
+      </svg>`;
+    }
+
+    function buildDisplacementVectorSVG(variant) {
+      if (variant === 'compass') {
+        return `<svg viewBox="0 0 420 230" role="img" aria-label="Sơ đồ 4 vectơ độ dịch chuyển theo tỉ xích">
+          <defs>
+            <marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-1)"/>
+            </marker>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-2)"/>
+            </marker>
+            <marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-3)"/>
+            </marker>
+            <marker id="arr4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-4)"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <rect x="20" y="20" width="260" height="190" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="70" y1="20" x2="70" y2="210" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="120" y1="20" x2="120" y2="210" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="170" y1="20" x2="170" y2="210" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="220" y1="20" x2="220" y2="210" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="20" y1="65" x2="280" y2="65" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="20" y1="115" x2="280" y2="115" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="20" y1="165" x2="280" y2="165" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+
+          <!-- d1: 200m Bắc (lên) -->
+          <line x1="70" y1="165" x2="70" y2="68" stroke="var(--data-1)" stroke-width="3" marker-end="url(#arr1)"/>
+          <text x="52" y="120" font-size="13" font-weight="800" fill="var(--data-1)">d₁</text>
+
+          <!-- d2: 200m Đông-Bắc -->
+          <line x1="120" y1="165" x2="188" y2="97" stroke="var(--data-2)" stroke-width="3" marker-end="url(#arr2)"/>
+          <text x="162" y="140" font-size="13" font-weight="800" fill="var(--data-2)">d₂</text>
+
+          <!-- d3: 300m Đông -->
+          <line x1="120" y1="50" x2="266" y2="50" stroke="var(--data-3)" stroke-width="3" marker-end="url(#arr3)"/>
+          <text x="190" y="42" font-size="13" font-weight="800" fill="var(--data-3)">d₃</text>
+
+          <!-- d4: 100m Đông -->
+          <line x1="170" y1="185" x2="218" y2="185" stroke="var(--data-4)" stroke-width="3" marker-end="url(#arr4)"/>
+          <text x="194" y="177" font-size="13" font-weight="800" fill="var(--data-4)">d₄</text>
+
+          <!-- Compass & Scale -->
+          <line x1="345" y1="40" x2="345" y2="110" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="310" y1="75" x2="380" y2="75" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="345" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">B</text>
+          <text x="345" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">N</text>
+          <text x="300" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">T</text>
+          <text x="390" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">Đ</text>
+
+          <line x1="305" y1="165" x2="355" y2="165" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="305" y1="160" x2="305" y2="170" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="355" y1="160" x2="355" y2="170" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="330" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">1 ô = 100 m</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 380 180" role="img" aria-label="Sơ đồ chuyển động hình chữ nhật P-Q-R">
+        <defs>
+          <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-1)"/>
+          </marker>
+        </defs>
+        <rect x="65" y="32" width="240" height="110" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="5,4"/>
+        <polyline points="65,142 65,32 305,32" fill="none" stroke="var(--data-1)" stroke-width="3.5" marker-end="url(#arrP)"/>
+        <line x1="65" y1="142" x2="305" y2="32" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <circle cx="65" cy="142" r="5" fill="var(--primary)"/>
+        <circle cx="305" cy="32" r="5" fill="var(--primary)"/>
+        <text x="48" y="152" font-size="14" font-weight="800" fill="var(--on-surface)">P</text>
+        <text x="48" y="28" font-size="14" font-weight="800" fill="var(--on-surface)">Q</text>
+        <text x="315" y="34" font-size="14" font-weight="800" fill="var(--on-surface)">R</text>
+        <text x="38" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-1)">3 km</text>
+        <text x="185" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-1)">4 km</text>
+        <text x="200" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-2)">d = 5 km</text>
+      </svg>`;
+    }
+
+    function buildDtGraphSVG(mode) {
+      if (mode === 'up') {
+        return `<svg viewBox="0 0 380 210" role="img" aria-label="Đồ thị độ dịch chuyển theo thời gian d-t hướng lên">
+          <defs>
+            <marker id="ax" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--on-surface)"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <line x1="60" y1="130" x2="320" y2="130" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="60" y1="90" x2="320" y2="90" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="60" y1="50" x2="320" y2="50" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="120" y1="30" x2="120" y2="170" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="180" y1="30" x2="180" y2="170" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <line x1="240" y1="30" x2="240" y2="170" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+          <!-- Axes -->
+          <line x1="60" y1="170" x2="340" y2="170" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#ax)"/>
+          <line x1="60" y1="170" x2="60" y2="20" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#ax)"/>
+          <!-- Graph line -->
+          <line x1="60" y1="170" x2="240" y2="50" stroke="var(--data-1)" stroke-width="3"/>
+          <circle cx="240" cy="50" r="4.5" fill="var(--data-1)"/>
+          <line x1="240" y1="50" x2="240" y2="170" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="60" y1="50" x2="240" y2="50" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Labels -->
+          <text x="344" y="174" font-size="13" font-weight="700" fill="var(--on-surface)">t (s)</text>
+          <text x="52" y="18" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">d (m)</text>
+          <text x="46" y="185" font-size="12" fill="var(--on-surface-variant)">0</text>
+          <text x="116" y="187" font-size="12" fill="var(--on-surface-variant)">1</text>
+          <text x="176" y="187" font-size="12" fill="var(--on-surface-variant)">2</text>
+          <text x="236" y="187" font-size="12" font-weight="700" fill="var(--on-surface)">3</text>
+          <text x="48" y="134" text-anchor="end" font-size="12" fill="var(--on-surface-variant)">1,5</text>
+          <text x="48" y="94" text-anchor="end" font-size="12" fill="var(--on-surface-variant)">3,0</text>
+          <text x="48" y="54" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">4,5</text>
+          <text x="250" y="48" font-size="13" font-weight="800" fill="var(--data-1)">A</text>
+        </svg>`;
+      }
+      if (mode === 'negative') {
+        return `<svg viewBox="0 0 380 210" role="img" aria-label="Đồ thị độ dịch chuyển d-t dốc xuống">
+          <defs>
+            <marker id="ax2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--on-surface)"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="50" x2="335" y2="50" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#ax2)"/>
+          <line x1="60" y1="185" x2="60" y2="20" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#ax2)"/>
+          <line x1="60" y1="50" x2="240" y2="150" stroke="var(--data-2)" stroke-width="3"/>
+          <circle cx="240" cy="150" r="4.5" fill="var(--data-2)"/>
+          <line x1="240" y1="50" x2="240" y2="150" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="60" y1="150" x2="240" y2="150" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="340" y="54" font-size="13" font-weight="700" fill="var(--on-surface)">t (h)</text>
+          <text x="54" y="18" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">d (km)</text>
+          <text x="48" y="45" font-size="12" fill="var(--on-surface-variant)">0</text>
+          <text x="236" y="40" font-size="12" font-weight="700" fill="var(--on-surface)">3</text>
+          <text x="50" y="154" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">−60</text>
+        </svg>`;
+      }
+      // Stationary horizontal line
+      return `<svg viewBox="0 0 380 190" role="img" aria-label="Đồ thị độ dịch chuyển d-t nằm ngang">
+        <defs>
+          <marker id="ax3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--on-surface)"/>
+          </marker>
+        </defs>
+        <line x1="60" y1="150" x2="335" y2="150" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#ax3)"/>
+        <line x1="60" y1="150" x2="60" y2="25" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#ax3)"/>
+        <line x1="60" y1="80" x2="280" y2="80" stroke="var(--data-3)" stroke-width="3"/>
+        <text x="340" y="154" font-size="13" font-weight="700" fill="var(--on-surface)">t (s)</text>
+        <text x="52" y="22" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">d (m)</text>
+        <text x="48" y="84" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">d₀</text>
+        <text x="48" y="164" font-size="12" fill="var(--on-surface-variant)">O</text>
+      </svg>`;
+    }
+
+    let svgUid = 0;
+    function nextSvgId(prefix) {
+      svgUid += 1;
+      return prefix + '_' + svgUid;
+    }
+
+    function buildProjectileSVG(hVal, v0Val, showLabels) {
+      const mProj = nextSvgId('arrProj');
+      const mG = nextSvgId('arrG');
+      return `<svg viewBox="0 0 400 220" role="img" aria-label="Quỹ đạo chuyển động ném ngang từ độ cao h">
+        <defs>
+          <marker id="${mProj}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--data-2)"/>
+          </marker>
+          <marker id="${mG}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--primary)"/>
+          </marker>
+        </defs>
+        <!-- Ground -->
+        <line x1="30" y1="185" x2="370" y2="185" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <!-- Tower / Height -->
+        <line x1="70" y1="45" x2="70" y2="185" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- Parabolic path -->
+        <path d="M 70 45 Q 200 45 310 185" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+        <!-- Ball -->
+        <circle cx="70" cy="45" r="6" fill="var(--primary)"/>
+        <!-- v0 vector -->
+        <line x1="70" y1="45" x2="145" y2="45" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#${mProj})"/>
+        <text x="110" y="34" font-size="13" font-weight="800" fill="var(--data-2)">${showLabels ? 'v₀ = ' + fmtVN(v0Val) + ' m/s' : 'v₀'}</text>
+        <!-- Gravity g vector -->
+        <line x1="190" y1="78" x2="190" y2="122" stroke="var(--primary)" stroke-width="2" marker-end="url(#${mG})"/>
+        <circle cx="190" cy="78" r="4" fill="var(--data-1)"/>
+        <text x="198" y="108" font-size="13" font-weight="700" fill="var(--primary)">g</text>
+        <!-- Height label -->
+        <text x="58" y="120" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">${showLabels ? 'h = ' + fmtVN(hVal) + ' m' : 'h'}</text>
+        <!-- Range L -->
+        <line x1="70" y1="202" x2="310" y2="202" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+        <line x1="70" y1="196" x2="70" y2="208" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+        <line x1="310" y1="196" x2="310" y2="208" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+        <text x="190" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">L (tầm xa)</text>
+      </svg>`;
+    }
+
+    function buildForceAngleSVG(f1, f2, angleDeg) {
+      const m1 = nextSvgId('fArr1');
+      const m2 = nextSvgId('fArr2');
+      const mr = nextSvgId('fArrR');
+      const rad = (angleDeg * Math.PI) / 180;
+      const len1 = 110;
+      const len2 = 95;
+      const ox = 95;
+      const oy = 145;
+      const x1 = ox + len1;
+      const y1 = oy;
+      const x2 = ox + len2 * Math.cos(rad);
+      const y2 = oy - len2 * Math.sin(rad);
+      const xr = x1 + (x2 - ox);
+      const yr = y1 + (y2 - oy);
+
+      return `<svg viewBox="0 0 380 200" role="img" aria-label="Sơ đồ tổng hợp hai lực đồng quy">
+        <defs>
+          <marker id="${m1}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-1)"/>
+          </marker>
+          <marker id="${m2}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="var(--data-2)"/>
+          </marker>
+          <marker id="${mr}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="var(--primary)"/>
+          </marker>
+        </defs>
+        ${angleDeg > 0 && angleDeg < 180 ? `
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${xr.toFixed(1)}" y2="${yr.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${xr.toFixed(1)}" y2="${yr.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="${ox}" y1="${oy}" x2="${xr.toFixed(1)}" y2="${yr.toFixed(1)}" stroke="var(--primary)" stroke-width="3" marker-end="url(#${mr})"/>
+          <text x="${((ox + xr) / 2 + 10).toFixed(1)}" y="${((oy + yr) / 2 - 8).toFixed(1)}" font-size="13" font-weight="800" fill="var(--primary)">F</text>
+        ` : ''}
+        <line x1="${ox}" y1="${oy}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--data-1)" stroke-width="3" marker-end="url(#${m1})"/>
+        <line x1="${ox}" y1="${oy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--data-2)" stroke-width="3" marker-end="url(#${m2})"/>
+        <circle cx="${ox}" cy="${oy}" r="4.5" fill="var(--on-surface)"/>
+        <text x="${ox - 16}" y="${oy + 14}" font-size="13" font-weight="700" fill="var(--on-surface)">O</text>
+        <text x="${x1 - 15}" y="${y1 + 20}" font-size="13" font-weight="800" fill="var(--data-1)">F₁ = ${fmtVN(f1)} N</text>
+        <text x="${x2 + 6}" y="${y2 - 6}" font-size="13" font-weight="800" fill="var(--data-2)">F₂ = ${fmtVN(f2)} N</text>
+        <text x="${ox + 26}" y="${oy - 10}" font-size="12" font-weight="700" fill="var(--on-surface-variant)">α = ${angleDeg}°</text>
+      </svg>`;
+    }
+
+    function buildInclinedPlaneSVG(angleDeg, massKg) {
+      return `<svg viewBox="0 0 400 220" role="img" aria-label="Vật đặt trên mặt phẳng nghiêng giữ bằng dây">
+        <defs>
+          <marker id="incP" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--error)"/>
+          </marker>
+          <marker id="incT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--data-1)"/>
+          </marker>
+          <marker id="incN" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--data-3)"/>
+          </marker>
+        </defs>
+        <!-- Ramp -->
+        <polygon points="50,185 330,185 330,65" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+        <!-- Wall anchor -->
+        <line x1="330" y1="45" x2="330" y2="65" stroke="var(--on-surface)" stroke-width="3"/>
+        <!-- Block rotated approx -23.2 deg -->
+        <g transform="translate(200, 121) rotate(-23.2)">
+          <rect x="-22" y="-24" width="44" height="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="0" y="-8" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary-container)">m</text>
+        </g>
+        <!-- String & Tension T -->
+        <line x1="215" y1="103" x2="330" y2="54" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="215" y1="103" x2="270" y2="79" stroke="var(--data-1)" stroke-width="3" marker-end="url(#incT)"/>
+        <text x="255" y="72" font-size="13" font-weight="800" fill="var(--data-1)">T</text>
+        <!-- Gravity P -->
+        <line x1="196" y1="111" x2="196" y2="178" stroke="var(--error)" stroke-width="2.5" marker-end="url(#incP)"/>
+        <text x="182" y="172" font-size="13" font-weight="800" fill="var(--error)">P</text>
+        <!-- Normal N -->
+        <line x1="196" y1="111" x2="174" y2="60" stroke="var(--data-3)" stroke-width="2.5" marker-end="url(#incN)"/>
+        <text x="160" y="64" font-size="13" font-weight="800" fill="var(--data-3)">N</text>
+        <!-- Angle alpha -->
+        <path d="M 95 185 A 45 45 0 0 0 91 167" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <text x="104" y="177" font-size="12" font-weight="700" fill="var(--on-surface)">α = ${angleDeg}°</text>
+        <text x="65" y="34" font-size="13" font-weight="700" fill="var(--on-surface)">m = ${fmtVN(massKg)} kg</text>
+      </svg>`;
+    }
+
+    function buildNewton2GraphSVG() {
+      return `<svg viewBox="0 0 360 200" role="img" aria-label="Đồ thị mối quan hệ giữa hợp lực F và gia tốc a">
+        <defs>
+          <marker id="n2ax" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--on-surface)"/>
+          </marker>
+        </defs>
+        <line x1="60" y1="130" x2="290" y2="130" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+        <line x1="60" y1="90" x2="290" y2="90" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+        <line x1="60" y1="50" x2="290" y2="50" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+        <line x1="130" y1="30" x2="130" y2="170" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+        <line x1="200" y1="30" x2="200" y2="170" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+        <line x1="270" y1="30" x2="270" y2="170" stroke="var(--outline-variant)" stroke-dasharray="3,3"/>
+
+        <line x1="60" y1="170" x2="320" y2="170" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#n2ax)"/>
+        <line x1="60" y1="170" x2="60" y2="22" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#n2ax)"/>
+        <line x1="60" y1="170" x2="270" y2="50" stroke="var(--data-1)" stroke-width="3"/>
+        <circle cx="130" cy="130" r="4" fill="var(--data-1)"/>
+        <circle cx="200" cy="90" r="4" fill="var(--data-1)"/>
+        <circle cx="270" cy="50" r="4" fill="var(--data-1)"/>
+
+        <text x="324" y="174" font-size="12" font-weight="700" fill="var(--on-surface)">a (m/s²)</text>
+        <text x="52" y="20" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">F (N)</text>
+        <text x="48" y="185" font-size="12" fill="var(--on-surface-variant)">0</text>
+        <text x="122" y="186" font-size="12" fill="var(--on-surface-variant)">0,5</text>
+        <text x="192" y="186" font-size="12" fill="var(--on-surface-variant)">1,0</text>
+        <text x="262" y="186" font-size="12" fill="var(--on-surface-variant)">1,5</text>
+        <text x="50" y="134" text-anchor="end" font-size="12" fill="var(--on-surface-variant)">1,0</text>
+        <text x="50" y="94" text-anchor="end" font-size="12" fill="var(--on-surface-variant)">2,0</text>
+        <text x="50" y="54" text-anchor="end" font-size="12" fill="var(--on-surface-variant)">3,0</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 3. QUESTION BANKS (STRICTLY GROUNDED IN SOURCE MATERIALS)
+    // =========================================================================
+
+    // PART I SLOTS (12 questions total, 0.25 pt each = 3.0 pts)
+    const PART_1_SLOTS = [
+      // Slot 1: Bài 1 - Làm quen với Vật lí (Biết)
+      [
+        {
+          stem: `Đối tượng nghiên cứu cốt lõi của Vật lí là`,
+          options: [
+            `các dạng vận động và tương tác của vật chất.`,
+            `quy luật tương tác của các dạng năng lượng.`,
+            `các dạng vận động của vật chất và năng lượng.`,
+            `quy luật vận động, phát triển của sự vật hiện tượng.`
+          ],
+          correct: 2,
+          solution: `Theo chương trình Vật lí 10, đối tượng nghiên cứu của Vật lí là <strong>các dạng vận động của vật chất và năng lượng</strong>.`
+        },
+        {
+          stem: `Mục tiêu của Vật lí là`,
+          options: [
+            `tìm quy luật về sự chuyển động của các hành tinh.`,
+            `khám phá sự vận động của con người.`,
+            `khám phá ra quy luật tổng quát nhất chi phối sự vận động của vật chất và năng lượng, cũng như tương tác giữa chúng ở mọi cấp độ: vi mô, vĩ mô.`,
+            `tìm ra cấu tạo của các nguyên tử, phân tử.`
+          ],
+          correct: 2,
+          solution: `Mục tiêu của Vật lí là khám phá quy luật tổng quát nhất chi phối sự vận động của vật chất, năng lượng và tương tác giữa chúng ở cả cấp độ vi mô lẫn vĩ mô.`
+        },
+        {
+          stem: `Trong quá trình nghiên cứu Vật lí, hai phương pháp nghiên cứu chủ đạo mà các nhà khoa học thường sử dụng là`,
+          options: [
+            `quan sát và suy luận.`,
+            `thực nghiệm và mô hình.`,
+            `dự đoán và mô hình.`,
+            `dự đoán và suy luận.`
+          ],
+          correct: 1,
+          solution: `Phương pháp thực nghiệm và phương pháp mô hình là hai phương pháp nghiên cứu chủ đạo của Vật lí.`
+        }
+      ],
+      // Slot 2: Bài 2 - Các quy tắc an toàn trong phòng thực hành Vật lí (Biết)
+      [
+        {
+          stem: `Trong các hoạt động dưới đây, hoạt động nào <strong>không</strong> đảm bảo an toàn khi vào phòng thí nghiệm?`,
+          options: [
+            `Mặc áo blouse, mang bao tay, kính bảo hộ trước khi vào phòng thí nghiệm.`,
+            `Nhờ giáo viên kiểm tra mạch điện trước khi bật nguồn.`,
+            `Tự ý đem đồ thí nghiệm mang về nhà luyện tập.`,
+            `Bỏ chất thải thí nghiệm vào đúng nơi quy định.`
+          ],
+          correct: 2,
+          solution: `Học sinh tuyệt đối không được tự ý mang thiết bị, dụng cụ thí nghiệm ra khỏi phòng thực hành.`
+        },
+        {
+          stem: `Quan sát các kí hiệu trên thiết bị điện trong phòng thí nghiệm ở hình bên. Kí hiệu $\\text{DC}$ hoặc dấu $-$ dùng để mô tả`,
+          svg: buildSafetySymbolSVG('dc'),
+          options: [
+            `dòng điện xoay chiều.`,
+            `dòng điện một chiều (hoặc cực âm của nguồn).`,
+            `cảnh báo điện áp cao nguy hiểm.`,
+            `thiết bị đo cường độ sáng.`
+          ],
+          correct: 1,
+          solution: `Kí hiệu $\\text{DC}$ (Direct Current) biểu thị dòng điện một chiều, dấu $-$ kí hiệu cực âm.`
+        },
+        {
+          stem: `Trong các hoạt động dưới đây, hoạt động nào <strong>không</strong> tuân thủ nguyên tắc an toàn khi làm việc với các nguồn phóng xạ?`,
+          options: [
+            `Sử dụng phương tiện phòng hộ cá nhân như quần áo phòng hộ, mũ, găng tay, áo chì.`,
+            `Ăn uống, trang điểm trong phòng làm việc có chứa chất phóng xạ.`,
+            `Tẩy xạ khi bị nhiễm bẩn phóng xạ theo đúng quy định.`,
+            `Tuân thủ nghiêm ngặt khoảng cách và thời gian tiếp xúc an toàn.`
+          ],
+          correct: 1,
+          solution: `Cấm tuyệt đối ăn uống, trang điểm trong phòng thí nghiệm, đặc biệt là khu vực có chất phóng xạ hoặc hóa chất độc hại.`
+        }
+      ],
+      // Slot 3: Bài 3 - Thực hành tính sai số trong phép đo. Ghi kết quả đo (Biết)
+      [
+        {
+          stem: `Trong hệ đo lường quốc tế $\\text{SI}$, $7$ đơn vị cơ bản bao gồm:`,
+          options: [
+            `mét, kilôgam, giây, kelvin, ampe, mol, candela.`,
+            `mét, kilôgam, giây, niutơn, ampe, mol, candela.`,
+            `mét, kilôgam, giây, kelvin, ampe, mol, vôn.`,
+            `mét trên giây, kilôgam, giây, kelvin, ampe, mol, candela.`
+          ],
+          correct: 0,
+          solution: `7 đơn vị cơ bản trong hệ $\\text{SI}$ gồm: $\\text{m}$ (chiều dài), $\\text{kg}$ (khối lượng), $\\text{s}$ (thời gian), $\\text{K}$ (nhiệt độ), $\\text{A}$ (cường độ dòng điện), $\\text{mol}$ (lượng chất), $\\text{cd}$ (cường độ sáng).`
+        },
+        {
+          stem: `Trong vật lí, có mấy cách đo các đại lượng vật lí?`,
+          options: [
+            `$1$ cách (chỉ đo trực tiếp).`,
+            `$2$ cách (đo trực tiếp và đo gián tiếp).`,
+            `$3$ cách (đo trực tiếp, đo gián tiếp và ước lượng).`,
+            `$4$ cách.`
+          ],
+          correct: 1,
+          solution: `Có $2$ cách đo các đại lượng vật lí: đo trực tiếp bằng dụng cụ đo và đo gián tiếp thông qua công thức liên hệ.`
+        },
+        {
+          stem: `Trong hệ đơn vị $\\text{SI}$, đơn vị nào sau đây là <strong>đơn vị dẫn xuất</strong>?`,
+          options: [
+            `mét ($\\text{m}$).`,
+            `giây ($\\text{s}$).`,
+            `mol ($\\text{mol}$).`,
+            `Vôn ($\\text{V}$).`
+          ],
+          correct: 3,
+          solution: `Mét, giây và mol là đơn vị cơ bản; Vôn ($\\text{V}$) là đơn vị dẫn xuất dùng để đo hiệu điện thế.`
+        },
+        {
+          stem: `Thứ nguyên của đại lượng thời gian là`,
+          options: [
+            `$\\text{s}$.`,
+            `$\\text{T}$.`,
+            `$\\text{t}$.`,
+            `$\\text{H}$.`
+          ],
+          correct: 1,
+          solution: `Thứ nguyên của thời gian là $\\text{T}$ (còn $\\text{s}$ là đơn vị đo thời gian trong hệ $\\text{SI}$).`
+        }
+      ],
+      // Slot 4: Bài 4 - Độ dịch chuyển và quãng đường đi được (Biết)
+      [
+        {
+          stem: `Hệ quy chiếu đầy đủ dùng để xác định vị trí và thời gian của một vật chuyển động bao gồm`,
+          options: [
+            `hệ tọa độ gắn với vật làm mốc, mốc thời gian và đồng hồ đo thời gian.`,
+            `hệ tọa độ và đồng hồ đo thời gian.`,
+            `hệ tọa độ và thước đo chiều dài.`,
+            `mốc thời gian và đồng hồ đo thời gian.`
+          ],
+          correct: 0,
+          solution: `Một hệ quy chiếu hoàn chỉnh gồm hệ tọa độ gắn với vật làm mốc, mốc thời gian và đồng hồ.`
+        },
+        {
+          stem: `Hình vẽ bên dưới mô tả vectơ độ dịch chuyển của $4$ vật theo tỉ xích $1\\text{ ô} = 100\\text{ m}$. Phát biểu nào sau đây là <strong>đúng</strong>?`,
+          svg: buildDisplacementVectorSVG('compass'),
+          options: [
+            `Vật $1$ đi $200\\text{ m}$ theo hướng Nam.`,
+            `Vật $2$ đi $200\\text{ m}$ theo hướng $45^\\circ$ Đông Bắc.`,
+            `Vật $3$ đi $30\\text{ m}$ theo hướng Đông.`,
+            `Vật $4$ đi $100\\text{ m}$ theo hướng Đông.`
+          ],
+          correct: 3,
+          solution: `Quan sát hình vẽ với tỉ xích $1\\text{ ô} = 100\\text{ m}$, vectơ $\\vec{d}_4$ có độ dài $1\\text{ ô}$ hướng sang phải (hướng Đông), nên vật $4$ đi $100\\text{ m}$ theo hướng Đông.`
+        },
+        {
+          stem: `Chọn phát biểu <strong>đúng</strong> về độ dịch chuyển và quãng đường đi được.`,
+          options: [
+            `Vectơ độ dịch chuyển thay đổi phương liên tục khi vật chuyển động thẳng.`,
+            `Vectơ độ dịch chuyển có độ lớn luôn bằng quãng đường đi được của chất điểm.`,
+            `Khi vật chuyển động thẳng không đổi chiều, độ lớn của độ dịch chuyển bằng quãng đường đi được.`,
+            `Độ dịch chuyển luôn có giá trị dương.`
+          ],
+          correct: 2,
+          solution: `Khi vật chuyển động thẳng và không đổi chiều, độ lớn của vectơ độ dịch chuyển bằng đúng quãng đường đi được ($d = s$).`
+        }
+      ],
+      // Slot 5: Bài 5 - Tốc độ và vận tốc (Biết)
+      [
+        {
+          stem: `Cho ba vật chuyển động được kí hiệu $(1)$, $(2)$, $(3)$. Áp dụng công thức cộng vận tốc, biểu thức nào sau đây là <strong>sai</strong>?`,
+          options: [
+            `$\\vec{v}_{13} = \\vec{v}_{12} + \\vec{v}_{23}$`,
+            `$\\vec{v}_{12} = \\vec{v}_{13} + \\vec{v}_{32}$`,
+            `$\\vec{v}_{23} = \\vec{v}_{21} + \\vec{v}_{13}$`,
+            `$\\vec{v}_{12} = \\vec{v}_{13} + \\vec{v}_{23}$`
+          ],
+          correct: 3,
+          solution: `Theo quy tắc cộng vectơ, $\\vec{v}_{12} = \\vec{v}_{13} + \\vec{v}_{32}$, không phải $\\vec{v}_{13} + \\vec{v}_{23}$.`
+        },
+        {
+          stem: `Một hành khách ngồi trên đoàn tàu $A$ nhìn qua cửa sổ thấy đoàn tàu $B$ bên cạnh và sân ga đều chuyển động giống nhau về phía sau. Nhận xét nào sau đây là <strong>đúng</strong>?`,
+          options: [
+            `Tàu $A$ đứng yên, tàu $B$ chuyển động.`,
+            `Tàu $A$ đang chạy, tàu $B$ đang đứng yên so với sân ga.`,
+            `Tàu $A$ và tàu $B$ đang chạy cùng chiều với vận tốc khác nhau.`,
+            `Tàu $A$ và tàu $B$ đang chạy ngược chiều nhau.`
+          ],
+          correct: 1,
+          solution: `Thấy tàu $B$ và sân ga chuyển động giống nhau chứng tỏ tàu $B$ đứng yên so với sân ga, còn tàu $A$ đang chạy.`
+        },
+        {
+          stem: `Khi một hành khách ngồi trên một đoàn tàu đang chạy thẳng đều, nhận xét nào sau đây là <strong>không đúng</strong>?`,
+          options: [
+            `Cột đèn bên đường đang chuyển động so với đầu tàu.`,
+            `Đầu tàu chuyển động so với toa tàu.`,
+            `Hành khách ngồi trên tàu không chuyển động so với đầu tàu.`,
+            `Người soát vé đang đi dọc hành lang chuyển động so với đầu tàu.`
+          ],
+          correct: 1,
+          solution: `Đầu tàu và các toa tàu gắn chặt với nhau nên đứng yên so với nhau.`
+        }
+      ],
+      // Slot 6: Bài 7 - Đồ thị độ dịch chuyển – thời gian (Biết)
+      [
+        {
+          stem: `Đồ thị độ dịch chuyển – thời gian $(d - t)$ của một vật chuyển động thẳng đều được cho như hình vẽ. Tốc độ của vật tại điểm $A$ là`,
+          svg: buildDtGraphSVG('up'),
+          options: [
+            `$1,5\\text{ m/s}$.`,
+            `$3,0\\text{ m/s}$.`,
+            `$4,5\\text{ m/s}$.`,
+            `$0,67\\text{ m/s}$.`
+          ],
+          correct: 0,
+          solution: `Độ dốc của đồ thị là $v = \\dfrac{\\Delta d}{\\Delta t} = \\dfrac{4,5 - 0}{3 - 0} = 1,5\\text{ m/s}$.`
+        },
+        {
+          stem: `Quan sát đồ thị độ dịch chuyển – thời gian $(d - t)$ của một chất điểm như hình bên. Vận tốc và tốc độ của vật lần lượt là`,
+          svg: buildDtGraphSVG('negative'),
+          options: [
+            `$v = -20\\text{ km/h}$ và tốc độ là $20\\text{ km/h}$.`,
+            `$v = 20\\text{ km/h}$ và tốc độ là $-20\\text{ km/h}$.`,
+            `$v = -60\\text{ km/h}$ và tốc độ là $60\\text{ km/h}$.`,
+            `$v = -180\\text{ km/h}$ và tốc độ là $180\\text{ km/h}$.`
+          ],
+          correct: 0,
+          solution: `Vận tốc bằng độ dốc: $v = \\dfrac{d_2 - d_1}{t_2 - t_1} = \\dfrac{-60 - 0}{3 - 0} = -20\\text{ km/h}$. Tốc độ là $|v| = 20\\text{ km/h}$.`
+        },
+        {
+          stem: `Nếu đồ thị độ dịch chuyển – thời gian $(d - t)$ của một vật là một đường thẳng nằm ngang song song với trục thời gian $Ot$ như hình vẽ thì vật đó`,
+          svg: buildDtGraphSVG('flat'),
+          options: [
+            `đang chuyển động thẳng đều.`,
+            `đang chuyển động nhanh dần đều.`,
+            `đang đứng yên.`,
+            `đang chuyển động ngược chiều dương.`
+          ],
+          correct: 2,
+          solution: `Độ dịch chuyển $d = d_0$ không đổi theo thời gian chứng tỏ vật đang đứng yên (vận tốc $v = 0$).`
+        }
+      ],
+      // Slot 7: Bài 10 - Sự rơi tự do (Hiểu)
+      [
+        {
+          stem: `Chuyển động của một vật rơi tự do <strong>không</strong> có tính chất nào sau đây?`,
+          options: [
+            `Vận tốc của vật tăng đều theo thời gian.`,
+            `Gia tốc của vật tăng đều theo thời gian.`,
+            `Quỹ đạo chuyển động là đường thẳng đứng.`,
+            `Chiều chuyển động hướng từ trên xuống dưới.`
+          ],
+          correct: 1,
+          solution: `Rơi tự do là chuyển động thẳng nhanh dần đều với gia tốc rơi tự do $g$ <strong>không đổi</strong> tại một nơi xác định, không phải tăng đều theo thời gian.`
+        },
+        {
+          stem: `Chọn phát biểu <strong>sai</strong> khi nói về sự rơi tự do.`,
+          options: [
+            `Khi rơi tự do, tốc độ của vật tăng dần đều.`,
+            `Vật được coi là rơi tự do khi lực cản không khí rất nhỏ so với trọng lực.`,
+            `Vận động viên nhảy dù từ máy bay xuống mặt đất (sau khi bung dù) là sự rơi tự do.`,
+            `Rơi tự do có quỹ đạo là một đường thẳng theo phương thẳng đứng.`
+          ],
+          correct: 2,
+          solution: `Khi bung dù, lực cản không khí tác dụng lên dù rất lớn nên không thể coi là rơi tự do.`
+        },
+        {
+          stem: `Trong các chuyển động sau đây ở không khí, chuyển động nào có thể coi gần đúng là sự rơi tự do?`,
+          options: [
+            `Một chiếc lá khô đang rơi nhẹ nhàng.`,
+            `Một hạt bụi mịn lơ lửng trong phòng.`,
+            `Một quả tạ bằng sắt đặc được thả rơi từ tầng $2$.`,
+            `Một tờ giấy phẳng thả rơi tự do.`
+          ],
+          correct: 2,
+          solution: `Quả tạ sắt nặng và gọn nên lực cản không khí rất nhỏ so với trọng lực, có thể coi gần đúng là rơi tự do.`
+        }
+      ],
+      // Slot 8: Bài 12 - Chuyển động ném (Hiểu)
+      [
+        {
+          stem: `Trong chuyển động ném ngang (bỏ qua sức cản không khí), gia tốc của vật tại một vị trí bất kì luôn hướng theo`,
+          options: [
+            `phương ngang, cùng chiều chuyển động.`,
+            `phương ngang, ngược chiều chuyển động.`,
+            `phương thẳng đứng, chiều từ dưới lên trên.`,
+            `phương thẳng đứng, chiều từ trên xuống dưới.`
+          ],
+          correct: 3,
+          solution: `Khi bỏ qua lực cản không khí, vật chỉ chịu tác dụng của trọng lực nên gia tốc luôn là gia tốc trọng trường $\\vec{g}$ hướng thẳng đứng từ trên xuống dưới.`
+        },
+        {
+          stem: `Từ cùng một độ cao $h$, thả rơi tự do quả cầu $I$ và đồng thời ném ngang quả cầu $II$ với vận tốc ban đầu $v_0$. Bỏ qua sức cản không khí. Kết luận nào đúng?`,
+          svg: buildProjectileSVG(20, 10, false),
+          options: [
+            `Quả cầu $I$ chạm đất trước.`,
+            `Quả cầu $II$ chạm đất trước.`,
+            `Cả hai quả cầu $I$ và $II$ chạm đất cùng một lúc.`,
+            `Quả cầu $II$ chạm đất trước nếu nó được ném với vận tốc đủ lớn.`
+          ],
+          correct: 2,
+          solution: `Thời gian rơi của cả hai vật chỉ phụ thuộc vào độ cao $h$ theo công thức $t = \\sqrt{\\dfrac{2h}{g}}$, không phụ thuộc vận tốc ném ngang $v_0$, nên hai quả cầu chạm đất cùng lúc.`
+        },
+        {
+          stem: `Một vật được ném ngang từ độ cao $h$ với vận tốc đầu $v_0$ tại nơi có gia tốc rơi tự do $g$. Bỏ qua sức cản không khí. Công thức tính tầm xa $L$ của vật là`,
+          options: [
+            `$L = v_0 \\cdot \\sqrt{\\dfrac{h}{g}}$`,
+            `$L = v_0 \\cdot \\sqrt{\\dfrac{2h}{g}}$`,
+            `$L = \\dfrac{v_0^2}{g}$`,
+            `$L = \\dfrac{v_0^2}{2g}$`
+          ],
+          correct: 1,
+          solution: `Theo phương ngang vật chuyển động thẳng đều $L = v_0 \\cdot t$, kết hợp với thời gian rơi $t = \\sqrt{\\dfrac{2h}{g}}$ ta được $L = v_0 \\cdot \\sqrt{\\dfrac{2h}{g}}$.`
+        }
+      ],
+      // Slot 9: Bài 13 - Tổng hợp và phân tích lực. Cân bằng lực (Biết)
+      [
+        {
+          stem: `Đơn vị đo của lực trong hệ đo lường quốc tế $\\text{SI}$ là`,
+          options: [
+            `Newton ($\\text{N}$).`,
+            `Volt ($\\text{V}$).`,
+            `Ampere ($\\text{A}$).`,
+            `Pascal ($\\text{Pa}$).`
+          ],
+          correct: 0,
+          solution: `Đơn vị đo lực trong hệ $\\text{SI}$ là Newton, kí hiệu là $\\text{N}$.`
+        },
+        {
+          stem: `Khi có hai vectơ lực $\\vec{F}_1$ và $\\vec{F}_2$ đồng quy, tạo thành hai cạnh của một hình bình hành thì vectơ hợp lực $\\vec{F}$ luôn`,
+          svg: buildForceAngleSVG(4, 3, 60),
+          options: [
+            `có điểm đặt tại một đỉnh bất kì của hình bình hành.`,
+            `có độ lớn luôn bằng $F = F_1 + F_2$.`,
+            `cùng chiều với $\\vec{F}_1$ hoặc $\\vec{F}_2$.`,
+            `có phương trùng với đường chéo xuất phát từ điểm đồng quy của hình bình hành.`
+          ],
+          correct: 3,
+          solution: `Theo quy tắc hình bình hành, vectơ hợp lực $\\vec{F}$ có gốc tại điểm đồng quy và trùng với đường chéo xuất phát từ điểm đồng quy đó.`
+        }
+      ],
+      // Slot 10: Bài 14 - Định luật I Newton (Hiểu)
+      [
+        {
+          stem: `Một vật đang chuyển động với vận tốc $3\\text{ m/s}$. Nếu bỗng nhiên các lực tác dụng lên vật mất đi hoàn toàn thì`,
+          options: [
+            `vật dừng lại ngay lập tức.`,
+            `vật tiếp tục chuyển động thẳng đều theo hướng cũ với vận tốc $3\\text{ m/s}$.`,
+            `vật đổi hướng chuyển động.`,
+            `vật chuyển động chậm dần rồi dừng lại.`
+          ],
+          correct: 1,
+          solution: `Theo định luật I Newton, khi hợp lực tác dụng lên vật bằng $0$, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều với vận tốc cũ ($3\\text{ m/s}$).`
+        },
+        {
+          stem: `Một hành khách ngồi ở cuối xe phàn nàn rằng do lái xe phanh gấp nên một túi xách ở phía trước đã bay về phía anh ta làm anh ta bị đau. Người này nói đúng hay sai? Vì sao?`,
+          options: [
+            `Nói đúng vì theo quán tính túi bị bay về phía sau.`,
+            `Nói đúng vì túi luôn bay về phía trước.`,
+            `Nói sai vì khi xe phanh gấp, theo quán tính túi xách tiếp tục chuyển động về phía trước xe chứ không bay ngược về phía cuối xe.`,
+            `Nói sai vì các lực lúc này triệt tiêu nhau nên túi không di chuyển.`
+          ],
+          correct: 2,
+          solution: `Khi xe phanh gấp (giảm tốc đột ngột), theo quán tính túi xách bảo toàn vận tốc cũ nên có xu hướng lao về phía trước xe.`
+        },
+        {
+          stem: `Khi một xe khách tăng tốc độ đột ngột, các hành khách đang ngồi trên xe sẽ có xu hướng`,
+          options: [
+            `ngả người sang bên trái.`,
+            `ngả người về phía sau.`,
+            `đổ người về phía trước.`,
+            `ngả người sang bên phải.`
+          ],
+          correct: 1,
+          solution: `Khi xe tăng tốc đột ngột, phần thân dưới chuyển động nhanh cùng xe còn phần thân trên theo quán tính giữ vận tốc cũ nên bị ngả về phía sau.`
+        }
+      ],
+      // Slot 11: Bài 15 - Định luật II Newton (Biết)
+      [
+        {
+          stem: `Theo định luật II Newton, gia tốc của một vật có độ lớn`,
+          options: [
+            `tỉ lệ thuận với khối lượng của vật và tỉ lệ nghịch với độ lớn của lực tác dụng.`,
+            `tỉ lệ thuận với độ lớn của lực tác dụng vào vật và tỉ lệ nghịch với khối lượng của vật.`,
+            `không phụ thuộc vào khối lượng của vật.`,
+            `tỉ lệ thuận với cả độ lớn lực tác dụng và khối lượng của vật.`
+          ],
+          correct: 1,
+          solution: `Định luật II Newton phát biểu: $\\vec{a} = \\dfrac{\\vec{F}}{m}$, nên độ lớn gia tốc tỉ lệ thuận với độ lớn lực và tỉ lệ nghịch với khối lượng.`
+        },
+        {
+          stem: `Khối lượng là đại lượng đặc trưng cho`,
+          options: [
+            `mức quán tính của vật.`,
+            `tốc độ chuyển động của vật.`,
+            `lực ma sát tác dụng lên vật.`,
+            `kích thước hình học của vật.`
+          ],
+          correct: 0,
+          solution: `Khối lượng là đại lượng vật lí đặc trưng cho mức quán tính của vật.`
+        },
+        {
+          stem: `Hệ thức nào sau đây biểu diễn đúng nội dung định luật II Newton?`,
+          options: [
+            `$a = \\dfrac{F}{m}$`,
+            `$a = \\dfrac{m}{F}$`,
+            `$F = \\dfrac{m}{a}$`,
+            `$F = -m \\cdot a$`
+          ],
+          correct: 0,
+          solution: `Theo định luật II Newton: $a = \\dfrac{F}{m}$ hay $F = m \\cdot a$.`
+        }
+      ],
+      // Slot 12: Bài 15 - Định luật II Newton (Hiểu)
+      [
+        {
+          stem: `Phát biểu nào sau đây là <strong>sai</strong> khi nói về định luật II Newton?`,
+          options: [
+            `Vật chuyển động thẳng nhanh dần đều khi lực tác dụng lên vật có độ lớn tăng dần.`,
+            `Lực tác dụng vào một vật càng lớn thì độ lớn gia tốc của vật càng lớn.`,
+            `Dưới tác dụng của cùng một lực, vật nào có khối lượng càng lớn thì gia tốc càng nhỏ.`,
+            `Vectơ gia tốc của một vật luôn cùng hướng với vectơ hợp lực gây ra gia tốc đó.`
+          ],
+          correct: 0,
+          solution: `Để vật chuyển động thẳng nhanh dần đều thì gia tốc $\\vec{a}$ phải không đổi, tức là hợp lực tác dụng lên vật phải <strong>không đổi</strong> về hướng và độ lớn (không phải tăng dần).`
+        },
+        {
+          stem: `Đồ thị hình bên biểu diễn mối quan hệ giữa độ lớn của hợp lực $F$ tác dụng lên vật và gia tốc $a$ gây ra tương ứng. Khối lượng của vật là`,
+          svg: buildNewton2GraphSVG(),
+          options: [
+            `$4,0\\text{ kg}$.`,
+            `$2,0\\text{ kg}$.`,
+            `$1,0\\text{ kg}$.`,
+            `$0,5\\text{ kg}$.`
+          ],
+          correct: 1,
+          solution: `Từ đồ thị tại $a = 1,0\\text{ m/s}^2$ ta có $F = 2,0\\text{ N}$. Khối lượng vật: $m = \\dfrac{F}{a} = \\dfrac{2,0}{1,0} = 2,0\\text{ kg}$.`
+        },
+        {
+          stem: `Định luật II Newton cho biết`,
+          options: [
+            `lực là nguyên nhân làm xuất hiện gia tốc của vật.`,
+            `mối liên hệ giữa khối lượng và vận tốc của vật.`,
+            `mối liên hệ giữa vận tốc, gia tốc và thời gian.`,
+            `lực là nguyên nhân duy trì chuyển động thẳng đều.`
+          ],
+          correct: 0,
+          solution: `Lực không phải là nguyên nhân gây ra chuyển động mà là nguyên nhân làm biến đổi vận tốc, tức là gây ra gia tốc cho vật.`
+        }
+      ]
+    ];
+
+    // PART II POOLS (2 questions x 4 items = 8 items, 0.25 pt/item = 2.0 pts)
+    // Question 1: Bài 10 (1B + 1H) + Bài 12 (1B + 1H)
+    const PART_2_Q1_B10 = [
+      {
+        biet: {
+          text: `Sự rơi tự do là chuyển động thẳng nhanh dần đều theo phương thẳng đứng, chiều từ trên xuống dưới.`,
+          ans: true,
+          explain: `Đúng. Rơi tự do chỉ chịu tác dụng của trọng lực nên là chuyển động thẳng nhanh dần đều hướng xuống.`
+        },
+        hieu: {
+          text: `Vận động viên nhảy dù sau khi đã bung dù rơi xuống đất được coi là chuyển động rơi tự do.`,
+          ans: false,
+          explain: `Sai. Khi bung dù, lực cản của không khí tác dụng lên dù rất lớn nên không phải rơi tự do.`
+        }
+      },
+      {
+        biet: {
+          text: `Ở cùng một nơi trên Trái Đất, mọi vật rơi tự do với cùng một gia tốc $g$.`,
+          ans: true,
+          explain: `Đúng. Gia tốc rơi tự do $g$ chỉ phụ thuộc vĩ độ và độ cao, không phụ thuộc khối lượng vật.`
+        },
+        hieu: {
+          text: `Thả rơi đồng thời một viên bi thép nặng và một tờ giấy phẳng trong không khí, hai vật luôn chạm đất cùng một lúc.`,
+          ans: false,
+          explain: `Sai. Trong không khí, lực cản tác dụng lên tờ giấy lớn đáng kể so với trọng lượng nên tờ giấy rơi chậm hơn.`
+        }
+      }
+    ];
+
+    const PART_2_Q1_B12 = [
+      {
+        biet: {
+          text: `Quỹ đạo chuyển động của một vật ném ngang (bỏ qua sức cản không khí) là một nhánh parabol.`,
+          ans: true,
+          explain: `Đúng. Phương trình quỹ đạo là $y = \\dfrac{g}{2v_0^2} \\cdot x^2$, có dạng một nhánh parabol.`
+        },
+        hieu: {
+          text: `Trong chuyển động ném ngang, thời gian chạm đất của vật tỉ lệ thuận với vận tốc ném ban đầu $v_0$.`,
+          ans: false,
+          explain: `Sai. Thời gian rơi $t = \\sqrt{\\dfrac{2h}{g}}$ chỉ phụ thuộc độ cao $h$ và gia tốc $g$, không phụ thuộc $v_0$.`
+        }
+      },
+      {
+        biet: {
+          text: `Chuyển động ném ngang là sự kết hợp của chuyển động thẳng đều theo phương ngang và chuyển động rơi tự do theo phương thẳng đứng.`,
+          ans: true,
+          explain: `Đúng. Hai chuyển động thành phần theo trục $Ox$ và $Oy$ độc lập với nhau.`
+        },
+        hieu: {
+          text: `Nếu tăng vận tốc ném ngang $v_0$ lên $2$ lần (giữ nguyên độ cao $h$), tầm xa $L$ của vật sẽ tăng lên $4$ lần.`,
+          ans: false,
+          explain: `Sai. Vì $L = v_0 \\cdot \\sqrt{\\dfrac{2h}{g}}$ tỉ lệ bậc nhất với $v_0$, nên tăng $v_0$ lên $2$ lần thì tầm xa $L$ chỉ tăng $2$ lần.`
+        }
+      }
+    ];
+
+    // Question 2: Bài 14 (1B + 1H) + Bài 16 (1B + 1H)
+    const PART_2_Q2_B14 = [
+      {
+        biet: {
+          text: `Định luật I Newton còn được gọi là định luật quán tính; vật có xu hướng bảo toàn cả hướng và độ lớn của vận tốc.`,
+          ans: true,
+          explain: `Đúng. Quán tính là tính chất bảo toàn trạng thái đứng yên hay chuyển động thẳng đều của vật.`
+        },
+        hieu: {
+          text: `Nếu một vật đang đứng yên thì chắc chắn lúc đó không có bất kì lực nào tác dụng lên vật.`,
+          ans: false,
+          explain: `Sai. Vật đứng yên có thể đang chịu tác dụng của nhiều lực cân bằng nhau (hợp lực bằng $0$).`
+        }
+      },
+      {
+        biet: {
+          text: `Khi hợp lực tác dụng lên vật bằng không, vật sẽ giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều.`,
+          ans: true,
+          explain: `Đúng. Đây chính là nội dung cốt lõi của định luật I Newton.`
+        },
+        hieu: {
+          text: `Khi xe ô tô đang chạy thẳng mà phanh gấp, hành khách ngồi trên xe có xu hướng ngả người về phía sau.`,
+          ans: false,
+          explain: `Sai. Khi xe phanh gấp, theo quán tính phần thân trên của hành khách tiếp tục lao về phía trước.`
+        }
+      }
+    ];
+
+    const PART_2_Q2_B16 = [
+      {
+        biet: {
+          text: `Theo định luật III Newton, cặp lực và phản lực đặt vào hai vật khác nhau, cùng giá, cùng độ lớn nhưng ngược chiều.`,
+          ans: true,
+          explain: `Đúng. Do đặt lên hai vật khác nhau nên lực và phản lực không bao giờ cân bằng nhau.`
+        },
+        hieu: {
+          text: `Khi quả bóng đập vào tường, lực và phản lực xuất hiện đồng thời nhưng là hai lực cân bằng.`,
+          ans: false,
+          explain: `Sai. Hai lực này đặt vào hai vật khác nhau (bóng và tường), không phải hai lực cân bằng.`
+        }
+      },
+      {
+        biet: {
+          text: `Định luật III Newton giải thích được nguyên nhân vì sao khẩu súng bị giật lùi khi bắn đạn về phía trước.`,
+          ans: true,
+          explain: `Đúng. Súng tác dụng lực đẩy viên đạn về phía trước thì viên đạn cũng tác dụng lại súng một phản lực có cùng độ lớn hướng về phía sau.`
+        },
+        hieu: {
+          text: `Khi dùng búa gõ vào đinh, lực mà búa tác dụng vào đinh có độ lớn lớn hơn lực mà đinh tác dụng ngược lại vào búa.`,
+          ans: false,
+          explain: `Sai. Theo định luật III Newton, lực của búa tác dụng lên đinh và phản lực của đinh tác dụng lên búa luôn có độ lớn bằng nhau.`
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 4. PARAMETRIC GENERATORS FOR PART III (4 QUESTIONS) & PART IV (3 QUESTIONS)
+    // =========================================================================
+    function generatePart3(rng) {
+      // Q13 (Bài 5 - Tốc độ trung bình 2 giai đoạn)
+      const p3_q1_presets = [
+        { v1: 60, t1: 2, s2: 120, t2: 3 },
+        { v1: 50, t1: 2, s2: 140, t2: 3 },
+        { v1: 45, t1: 2, s2: 150, t2: 3 },
+        { v1: 54, t1: 1.5, s2: 99, t2: 1.5 },
+        { v1: 40, t1: 3, s2: 120, t2: 2 },
+        { v1: 72, t1: 2, s2: 156, t2: 4 }
+      ];
+      const p1 = pickRandom(p3_q1_presets, rng);
+      const s1 = p1.v1 * p1.t1;
+      const vtb = (s1 + p1.s2) / (p1.t1 + p1.t2);
+
+      const q13 = {
+        id: 'p3_1',
+        title: `Bài 5: Tốc độ trung bình`,
+        stem: `Một ô tô đi từ điểm $A$ đến điểm $B$ hết tổng thời gian $${fmtVN(p1.t1 + p1.t2)}\\text{ giờ}$. Trong $${fmtVN(p1.t1)}\\text{ giờ}$ đầu, ô tô chạy với tốc độ trung bình $${fmtVN(p1.v1)}\\text{ km/h}$; trong $${fmtVN(p1.t2)}\\text{ giờ}$ sau, ô tô đi được quãng đường $${fmtVN(p1.s2)}\\text{ km}$. Tính tốc độ trung bình của ô tô trên cả quãng đường $AB$ (theo đơn vị $\\text{km/h}$).`,
+        unit: `km/h`,
+        answer: vtb,
+        tol: 0.05,
+        solution: `Quãng đường ô tô đi được trong giai đoạn đầu:<br>
+          $$s_1 = v_1 \\cdot t_1 = ${fmtVN(p1.v1)} \\cdot ${fmtVN(p1.t1)} = ${fmtVN(s1)}\\text{ km}$$
+          Tốc độ trung bình trên cả quãng đường $AB$:<br>
+          $$v_{\\text{tb}} = \\dfrac{s_1 + s_2}{t_1 + t_2} = \\dfrac{${fmtVN(s1)} + ${fmtVN(p1.s2)}}{${fmtVN(p1.t1)} + ${fmtVN(p1.t2)}} = ${fmtVN(vtb)}\\text{ km/h}$$`
+      };
+
+      // Q14 (Bài 8 - Chuyển động biến đổi, gia tốc)
+      const p3_q2_presets = [
+        { type: 'brake', v0: 10, a: 2 },
+        { type: 'brake', v0: 15, a: 2.5 },
+        { type: 'brake', v0: 18, a: 3 },
+        { type: 'brake', v0: 12, a: 1.5 },
+        { type: 'accel', a: 1.5, t: 10 },
+        { type: 'accel', a: 2, t: 8 },
+        { type: 'accel', a: 1.25, t: 12 }
+      ];
+      const p2 = pickRandom(p3_q2_presets, rng);
+      let q14;
+      if (p2.type === 'brake') {
+        const tStop = p2.v0 / p2.a;
+        q14 = {
+          id: 'p3_2',
+          title: `Bài 8: Gia tốc và thời gian hãm phanh`,
+          stem: `Một ô tô đang chuyển động thẳng với tốc độ ban đầu $v_0 = ${fmtVN(p2.v0)}\\text{ m/s}$ thì người lái xe hãm phanh. Xe chuyển động chậm dần đều với gia tốc có độ lớn $a = ${fmtVN(p2.a)}\\text{ m/s}^2$. Chọn chiều dương là chiều chuyển động của ô tô. Hỏi sau bao nhiêu giây kể từ lúc hãm phanh thì ô tô dừng lại?`,
+          unit: `s`,
+          answer: tStop,
+          tol: 0.05,
+          solution: `Vì xe chuyển động chậm dần đều theo chiều dương nên $a = -${fmtVN(p2.a)}\\text{ m/s}^2$. Khi dừng lại $v = 0\\text{ m/s}$.<br>
+            Áp dụng công thức:<br>
+            $$v = v_0 + a \\cdot t \\Rightarrow 0 = ${fmtVN(p2.v0)} - ${fmtVN(p2.a)} \\cdot t \\Rightarrow t = ${fmtVN(tStop)}\\text{ s}$$`
+        };
+      } else {
+        const vms = p2.a * p2.t;
+        const vkmh = vms * 3.6;
+        q14 = {
+          id: 'p3_2',
+          title: `Bài 8: Chuyển động nhanh dần đều`,
+          stem: `Một ô tô bắt đầu chuyển động thẳng nhanh dần đều từ trạng thái đứng yên với gia tốc $a = ${fmtVN(p2.a)}\\text{ m/s}^2$. Tính tốc độ của ô tô sau thời gian $t = ${fmtVN(p2.t)}\\text{ s}$ (theo đơn vị $\\text{km/h}$).`,
+          unit: `km/h`,
+          answer: vkmh,
+          tol: 0.05,
+          solution: `Xe bắt đầu chuyển động nên $v_0 = 0\\text{ m/s}$. Vận tốc của xe sau $${fmtVN(p2.t)}\\text{ s}$ là:<br>
+            $$v = v_0 + a \\cdot t = 0 + ${fmtVN(p2.a)} \\cdot ${fmtVN(p2.t)} = ${fmtVN(vms)}\\text{ m/s}$$
+            Đổi sang đơn vị $\\text{km/h}$:<br>
+            $$v = ${fmtVN(vms)} \\cdot 3,6 = ${fmtVN(vkmh)}\\text{ km/h}$$`
+        };
+      }
+
+      // Q15 (Bài 12 - Chuyển động ném ngang)
+      const p3_q3_presets = [
+        { h: 20, v0: 15, g: 10 },
+        { h: 45, v0: 12, g: 10 },
+        { h: 80, v0: 10, g: 10 },
+        { h: 5, v0: 18, g: 10 },
+        { h: 125, v0: 8, g: 10 },
+        { h: 19.6, v0: 10, g: 9.8 }
+      ];
+      const p3 = pickRandom(p3_q3_presets, rng);
+      const tFall = Math.sqrt((2 * p3.h) / p3.g);
+      const LRange = p3.v0 * tFall;
+
+      const q15 = {
+        id: 'p3_3',
+        title: `Bài 12: Tầm xa chuyển động ném ngang`,
+        stem: `Một vật được ném theo phương ngang từ độ cao $h = ${fmtVN(p3.h)}\\text{ m}$ với vận tốc ban đầu $v_0 = ${fmtVN(p3.v0)}\\text{ m/s}$ tại nơi có gia tốc rơi tự do $g = ${fmtVN(p3.g)}\\text{ m/s}^2$ (như hình vẽ). Bỏ qua lực cản không khí. Tính tầm xa $L$ của vật (theo đơn vị $\\text{m}$).`,
+        svg: buildProjectileSVG(p3.h, p3.v0, true),
+        unit: `m`,
+        answer: LRange,
+        tol: 0.05,
+        solution: `Thời gian vật rơi tới mặt đất:<br>
+          $$t = \\sqrt{\\dfrac{2 \\cdot h}{g}} = \\sqrt{\\dfrac{2 \\cdot ${fmtVN(p3.h)}}{${fmtVN(p3.g)}}} = ${fmtVN(tFall)}\\text{ s}$$
+          Tầm xa của vật:<br>
+          $$L = v_0 \\cdot t = ${fmtVN(p3.v0)} \\cdot ${fmtVN(tFall)} = ${fmtVN(LRange)}\\text{ m}$$`
+      };
+
+      // Q16 (Bài 13 - Tổng hợp lực đồng quy)
+      const p3_q4_presets = [
+        { mode: 'findF', f1: 3, f2: 4, angle: 90, res: 5 },
+        { mode: 'findF', f1: 6, f2: 8, angle: 90, res: 10 },
+        { mode: 'findF', f1: 5, f2: 12, angle: 90, res: 13 },
+        { mode: 'findF', f1: 10, f2: 10, angle: 120, res: 10 },
+        { mode: 'findF', f1: 8, f2: 8, angle: 120, res: 8 },
+        { mode: 'findAngle', f1: 4, f2: 3, f: 5, angle: 90 },
+        { mode: 'findAngle', f1: 8, f2: 6, f: 10, angle: 90 }
+      ];
+      const p4 = pickRandom(p3_q4_presets, rng);
+      let q16;
+      if (p4.mode === 'findF') {
+        q16 = {
+          id: 'p3_4',
+          title: `Bài 13: Tổng hợp hai lực đồng quy`,
+          stem: `Cho hai lực đồng quy có độ lớn $F_1 = ${fmtVN(p4.f1)}\\text{ N}$ và $F_2 = ${fmtVN(p4.f2)}\\text{ N}$ hợp với nhau một góc $\\alpha = ${p4.angle}^\\circ$ (như hình minh họa). Tính độ lớn hợp lực $F$ của hai lực này (theo đơn vị $\\text{N}$).`,
+          svg: buildForceAngleSVG(p4.f1, p4.f2, p4.angle),
+          unit: `N`,
+          answer: p4.res,
+          tol: 0.05,
+          solution: p4.angle === 90
+            ? `Vì hai lực vuông góc với nhau ($\\alpha = 90^\\circ$) nên độ lớn hợp lực:<br>
+               $$F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{${fmtVN(p4.f1)}^2 + ${fmtVN(p4.f2)}^2} = ${fmtVN(p4.res)}\\text{ N}$$`
+            : `Áp dụng định lí côsin cho hợp lực hai lực đồng quy:<br>
+               $$F = \\sqrt{F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos ${p4.angle}^\\circ} = \\sqrt{${fmtVN(p4.f1)}^2 + ${fmtVN(p4.f2)}^2 + 2 \\cdot ${fmtVN(p4.f1)} \\cdot ${fmtVN(p4.f2)} \\cdot (-0,5)} = ${fmtVN(p4.res)}\\text{ N}$$`
+        };
+      } else {
+        q16 = {
+          id: 'p3_4',
+          title: `Bài 13: Xác định góc giữa hai lực đồng quy`,
+          stem: `Cho hai lực đồng quy có độ lớn lần lượt là $F_1 = ${fmtVN(p4.f1)}\\text{ N}$ và $F_2 = ${fmtVN(p4.f2)}\\text{ N}$. Nếu hợp lực của hai lực này có độ lớn $F = ${fmtVN(p4.f)}\\text{ N}$ thì góc giữa hai vectơ lực $\\vec{F}_1$ và $\\vec{F}_2$ bằng bao nhiêu độ?`,
+          svg: buildForceAngleSVG(p4.f1, p4.f2, 90),
+          unit: `độ`,
+          answer: p4.angle,
+          tol: 0.5,
+          solution: `Ta có công thức tổng hợp lực: $F^2 = F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos\\alpha$.<br>
+            Thay số: $${fmtVN(p4.f)}^2 = ${fmtVN(p4.f1)}^2 + ${fmtVN(p4.f2)}^2 + 2 \\cdot ${fmtVN(p4.f1)} \\cdot ${fmtVN(p4.f2)} \\cdot \\cos\\alpha \\Rightarrow \\cos\\alpha = 0 \\Rightarrow \\alpha = 90^\\circ$.`
+        };
+      }
+
+      return [q13, q14, q15, q16];
+    }
+
+    function generatePart4(rng) {
+      // Câu 1 (Bài 13 - Tự luận phân tích lực trên mặt phẳng nghiêng, 1 lệnh hỏi, 1,0 điểm)
+      const p4_1_presets = [
+        { m: 2, alpha: 30, g: 10 },
+        { m: 4, alpha: 30, g: 10 },
+        { m: 5, alpha: 30, g: 10 },
+        { m: 3, alpha: 30, g: 10 },
+        { m: 6, alpha: 30, g: 9.8 },
+        { m: 2.5, alpha: 30, g: 10 }
+      ];
+      const e1 = pickRandom(p4_1_presets, rng);
+      const P = e1.m * e1.g;
+      const tensionT = P * 0.5; // sin(30°) = 0,5
+
+      const essay1 = {
+        id: 'p4_1',
+        title: `Bài 13: Phân tích lực và cân bằng vật trên mặt phẳng nghiêng`,
+        stem: `Một vật có khối lượng $m = ${fmtVN(e1.m)}\\text{ kg}$ được giữ đứng yên trên một mặt phẳng nghiêng nhẵn (bỏ qua ma sát) hợp với phương ngang góc $\\alpha = ${e1.alpha}^\\circ$ bằng một sợi dây nhẹ, không dãn song song với mặt phẳng nghiêng (như hình vẽ). Lấy $g = ${fmtVN(e1.g)}\\text{ m/s}^2$. Tính độ lớn lực căng dây $T$ giữ vật cân bằng.`,
+        svg: buildInclinedPlaneSVG(e1.alpha, e1.m),
+        unit: `N`,
+        answer: tensionT,
+        tol: 0.05,
+        solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+          <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+            <li><strong>Bước 1 (0,25 điểm):</strong> Tính trọng lượng của vật: $P = m \\cdot g = ${fmtVN(e1.m)} \\cdot ${fmtVN(e1.g)} = ${fmtVN(P)}\\text{ N}$.</li>
+            <li><strong>Bước 2 (0,25 điểm):</strong> Phân tích trọng lực $\\vec{P}$ thành hai thành phần vuông góc: thành phần song song mặt nghiêng $P_x = P \\cdot \\sin\\alpha$ (kéo vật trượt xuống) và thành phần vuông góc $P_y = P \\cdot \\cos\\alpha$ (nén vật vào mặt nghiêng).</li>
+            <li><strong>Bước 3 (0,50 điểm):</strong> Do vật đứng yên cân bằng dọc theo mặt phẳng nghiêng nhẵn nên lực căng dây cân bằng với thành phần $P_x$:<br>
+            $$T = P_x = P \\cdot \\sin ${e1.alpha}^\\circ = ${fmtVN(P)} \\cdot 0,5 = ${fmtVN(tensionT)}\\text{ N}$$</li>
+          </ul>`
+      };
+
+      // Câu 2 (Bài 15 - Định luật II Newton, 1 lệnh hỏi, 1,0 điểm)
+      const p4_2_presets = [
+        { mode: 'train', t: 10, s: 5, mTon: 24 },
+        { mode: 'train', t: 10, s: 10, mTon: 18 },
+        { mode: 'train', t: 20, s: 40, mTon: 15 },
+        { mode: 'dv', F: 10, v1: 2, v2: 8, t: 3 },
+        { mode: 'dv', F: 15, v1: 1, v2: 10, t: 3 },
+        { mode: 'cargo', m1Ton: 2, a1: 0.36, a2: 0.18 },
+        { mode: 'cargo', m1Ton: 3, a1: 0.4, a2: 0.25 }
+      ];
+      const e2 = pickRandom(p4_2_presets, rng);
+      let essay2;
+      if (e2.mode === 'train') {
+        const a = (2 * e2.s) / (e2.t * e2.t);
+        const mKg = e2.mTon * 1000;
+        const F = mKg * a;
+        essay2 = {
+          id: 'p4_2',
+          title: `Bài 15: Định luật II Newton`,
+          stem: `Một toa tàu có khối lượng $${fmtVN(e2.mTon)}\\text{ tấn}$ bắt đầu chuyển động thẳng nhanh dần đều từ trạng thái đứng yên. Sau thời gian $t = ${fmtVN(e2.t)}\\text{ s}$, toa tàu đi được quãng đường $s = ${fmtVN(e2.s)}\\text{ m}$. Tính độ lớn hợp lực tác dụng lên toa tàu ấy (theo đơn vị $\\text{N}$).`,
+          unit: `N`,
+          answer: F,
+          tol: 1,
+          solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+            <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+              <li><strong>Bước 1 (0,25 điểm):</strong> Đổi đơn vị khối lượng: $m = ${fmtVN(e2.mTon)}\\text{ tấn} = ${fmtVN(mKg)}\\text{ kg}$; vận tốc ban đầu $v_0 = 0\\text{ m/s}$.</li>
+              <li><strong>Bước 2 (0,25 điểm):</strong> Tính gia tốc từ công thức quãng đường $s = v_0 \\cdot t + \\dfrac{1}{2} \\cdot a \\cdot t^2$:<br>
+              $$a = \\dfrac{2 \\cdot s}{t^2} = \\dfrac{2 \\cdot ${fmtVN(e2.s)}}{${fmtVN(e2.t)}^2} = ${fmtVN(a)}\\text{ m/s}^2$$</li>
+              <li><strong>Bước 3 (0,50 điểm):</strong> Áp dụng định luật II Newton:<br>
+              $$F = m \\cdot a = ${fmtVN(mKg)} \\cdot ${fmtVN(a)} = ${fmtVN(F)}\\text{ N}$$</li>
+            </ul>`
+        };
+      } else if (e2.mode === 'dv') {
+        const a = (e2.v2 - e2.v1) / e2.t;
+        const m = e2.F / a;
+        essay2 = {
+          id: 'p4_2',
+          title: `Bài 15: Định luật II Newton`,
+          stem: `Một lực không đổi có độ lớn $F = ${fmtVN(e2.F)}\\text{ N}$ tác dụng vào một vật đang chuyển động thẳng làm vận tốc của vật tăng đều từ $v_1 = ${fmtVN(e2.v1)}\\text{ m/s}$ đến $v_2 = ${fmtVN(e2.v2)}\\text{ m/s}$ trong thời gian $t = ${fmtVN(e2.t)}\\text{ s}$. Tính khối lượng $m$ của vật (theo đơn vị $\\text{kg}$).`,
+          unit: `kg`,
+          answer: m,
+          tol: 0.05,
+          solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+            <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+              <li><strong>Bước 1 (0,50 điểm):</strong> Gia tốc của vật trong khoảng thời gian $t$:<br>
+              $$a = \\dfrac{v_2 - v_1}{t} = \\dfrac{${fmtVN(e2.v2)} - ${fmtVN(e2.v1)}}{${fmtVN(e2.t)}} = ${fmtVN(a)}\\text{ m/s}^2$$</li>
+              <li><strong>Bước 2 (0,50 điểm):</strong> Theo định luật II Newton $F = m \\cdot a$, suy ra khối lượng của vật:<br>
+              $$m = \\dfrac{F}{a} = \\dfrac{${fmtVN(e2.F)}}{${fmtVN(a)}} = ${fmtVN(m)}\\text{ kg}$$</li>
+            </ul>`
+        };
+      } else {
+        const m1 = e2.m1Ton * 1000;
+        const mCargo = m1 * (e2.a1 / e2.a2 - 1);
+        essay2 = {
+          id: 'p4_2',
+          title: `Bài 15: Định luật II Newton`,
+          stem: `Một ô tô không chở hàng có khối lượng $m_1 = ${fmtVN(e2.m1Ton)}\\text{ tấn}$ khởi hành với gia tốc $a_1 = ${fmtVN(e2.a1)}\\text{ m/s}^2$. Khi ô tô chở thêm hàng thì khởi hành với gia tốc $a_2 = ${fmtVN(e2.a2)}\\text{ m/s}^2$. Biết rằng hợp lực tác dụng lên ô tô trong hai trường hợp đều bằng nhau. Tính khối lượng hàng hóa trên xe (theo đơn vị $\\text{kg}$).`,
+          unit: `kg`,
+          answer: mCargo,
+          tol: 1,
+          solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+            <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+              <li><strong>Bước 1 (0,25 điểm):</strong> Đổi $m_1 = ${fmtVN(e2.m1Ton)}\\text{ tấn} = ${fmtVN(m1)}\\text{ kg}$. Hợp lực không đổi nên $F = m_1 \\cdot a_1 = (m_1 + m_{\\text{hàng}}) \\cdot a_2$.</li>
+              <li><strong>Bước 2 (0,25 điểm):</strong> Tính tổng khối lượng lúc chở hàng:<br>
+              $$m_1 + m_{\\text{hàng}} = \\dfrac{m_1 \\cdot a_1}{a_2} = \\dfrac{${fmtVN(m1)} \\cdot ${fmtVN(e2.a1)}}{${fmtVN(e2.a2)}} = ${fmtVN(m1 + mCargo)}\\text{ kg}$$</li>
+              <li><strong>Bước 3 (0,50 điểm):</strong> Khối lượng hàng hóa trên xe:<br>
+              $$m_{\\text{hàng}} = ${fmtVN(m1 + mCargo)} - ${fmtVN(m1)} = ${fmtVN(mCargo)}\\text{ kg}$$</li>
+            </ul>`
+        };
+      }
+
+      // Câu 3 (Bài 9 - Chuyển động thẳng biến đổi đều, vận dụng, 1 lệnh hỏi, 1,0 điểm)
+      const p4_3_presets = [
+        { mode: 'slope_kmh', v0kmh: 21.6, vkmh: 43.2, a: 0.5 },
+        { mode: 'slope_kmh', v0kmh: 18, vkmh: 54, a: 0.8 },
+        { mode: 'slope_kmh', v0kmh: 36, vkmh: 72, a: 1.5 },
+        { mode: 'nth_sec', n: 5, ds: 13.5 },
+        { mode: 'nth_sec', n: 4, ds: 10.5 },
+        { mode: 'nth_sec', n: 6, ds: 11 },
+        { mode: 'slope_time', v0: 10, a: 1, t: 10 },
+        { mode: 'slope_time', v0: 8, a: 1.2, t: 10 }
+      ];
+      const e3 = pickRandom(p4_3_presets, rng);
+      let essay3;
+      if (e3.mode === 'slope_kmh') {
+        const v0 = e3.v0kmh / 3.6;
+        const v = e3.vkmh / 3.6;
+        const s = (v * v - v0 * v0) / (2 * e3.a);
+        essay3 = {
+          id: 'p4_3',
+          title: `Bài 9: Chuyển động thẳng biến đổi đều`,
+          stem: `Một ô tô đang chuyển động với tốc độ $v_0 = ${fmtVN(e3.v0kmh)}\\text{ km/h}$ thì xuống dốc chuyển động thẳng nhanh dần đều với gia tốc có độ lớn $a = ${fmtVN(e3.a)}\\text{ m/s}^2$. Khi xuống đến chân dốc, ô tô đạt tốc độ $v = ${fmtVN(e3.vkmh)}\\text{ km/h}$. Chọn chiều dương là chiều chuyển động của ô tô. Tính chiều dài con dốc đó (theo đơn vị $\\text{m}$).`,
+          unit: `m`,
+          answer: s,
+          tol: 0.1,
+          solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+            <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+              <li><strong>Bước 1 (0,25 điểm):</strong> Đổi đơn vị vận tốc:<br>
+              $v_0 = \\dfrac{${fmtVN(e3.v0kmh)}}{3,6} = ${fmtVN(v0)}\\text{ m/s}$; $v = \\dfrac{${fmtVN(e3.vkmh)}}{3,6} = ${fmtVN(v)}\\text{ m/s}$.</li>
+              <li><strong>Bước 2 (0,25 điểm):</strong> Chọn chiều dương là chiều chuyển động nên $a = ${fmtVN(e3.a)}\\text{ m/s}^2$. Áp dụng công thức độc lập thời gian: $v^2 - v_0^2 = 2 \\cdot a \\cdot s$.</li>
+              <li><strong>Bước 3 (0,50 điểm):</strong> Chiều dài con dốc:<br>
+              $$s = \\dfrac{v^2 - v_0^2}{2 \\cdot a} = \\dfrac{${fmtVN(v)}^2 - ${fmtVN(v0)}^2}{2 \\cdot ${fmtVN(e3.a)}} = ${fmtVN(s)}\\text{ m}$$</li>
+            </ul>`
+        };
+      } else if (e3.mode === 'nth_sec') {
+        const a = (2 * e3.ds) / (2 * e3.n - 1);
+        essay3 = {
+          id: 'p4_3',
+          title: `Bài 9: Quãng đường trong giây thứ n`,
+          stem: `Một ô tô xuống dốc chuyển động thẳng nhanh dần đều không vận tốc đầu ($v_0 = 0$). Biết trong giây thứ $${e3.n}$ của chuyển động, ô tô đi được quãng đường $\\Delta s = ${fmtVN(e3.ds)}\\text{ m}$. Tính gia tốc $a$ của ô tô (theo đơn vị $\\text{m/s}^2$).`,
+          unit: `m/s²`,
+          answer: a,
+          tol: 0.05,
+          solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+            <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+              <li><strong>Bước 1 (0,50 điểm):</strong> Quãng đường đi được trong giây thứ $n$ bằng hiệu quãng đường đi trong $n$ giây đầu và $(n-1)$ giây đầu:<br>
+              $$\\Delta s = s_{${e3.n}} - s_{${e3.n - 1}} = \\dfrac{1}{2} \\cdot a \\cdot ${e3.n}^2 - \\dfrac{1}{2} \\cdot a \\cdot ${e3.n - 1}^2 = \\dfrac{1}{2} \\cdot a \\cdot (2 \\cdot ${e3.n} - 1) = ${fmtVN((2 * e3.n - 1) / 2)} \\cdot a$$</li>
+              <li><strong>Bước 2 (0,50 điểm):</strong> Thay $\\Delta s = ${fmtVN(e3.ds)}\\text{ m}$:<br>
+              $$a = \\dfrac{${fmtVN(e3.ds)}}{${fmtVN((2 * e3.n - 1) / 2)}} = ${fmtVN(a)}\\text{ m/s}^2$$</li>
+            </ul>`
+        };
+      } else {
+        const s = e3.v0 * e3.t + 0.5 * e3.a * e3.t * e3.t;
+        essay3 = {
+          id: 'p4_3',
+          title: `Bài 9: Chuyển động thẳng biến đổi đều`,
+          stem: `Một ô tô đang chuyển động với vận tốc $v_0 = ${fmtVN(e3.v0)}\\text{ m/s}$ thì xuống dốc chuyển động thẳng nhanh dần đều với gia tốc có độ lớn $a = ${fmtVN(e3.a)}\\text{ m/s}^2$. Sau thời gian $t = ${fmtVN(e3.t)}\\text{ s}$ thì ô tô xuống đến chân dốc. Chọn chiều dương là chiều chuyển động của ô tô. Tính chiều dài con dốc (theo đơn vị $\\text{m}$).`,
+          unit: `m`,
+          answer: s,
+          tol: 0.1,
+          solution: `<strong>Hướng dẫn chấm chi tiết (1,0 điểm):</strong>
+            <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0;">
+              <li><strong>Bước 1 (0,25 điểm):</strong> Xe chuyển động nhanh dần đều theo chiều dương nên $v_0 = ${fmtVN(e3.v0)}\\text{ m/s}$, $a = ${fmtVN(e3.a)}\\text{ m/s}^2$.</li>
+              <li><strong>Bước 2 (0,25 điểm):</strong> Áp dụng công thức quãng đường: $s = v_0 \\cdot t + \\dfrac{1}{2} \\cdot a \\cdot t^2$.</li>
+              <li><strong>Bước 3 (0,50 điểm):</strong> Thay số tính chiều dài con dốc:<br>
+              $$s = ${fmtVN(e3.v0)} \\cdot ${fmtVN(e3.t)} + 0,5 \\cdot ${fmtVN(e3.a)} \\cdot ${fmtVN(e3.t)}^2 = ${fmtVN(s)}\\text{ m}$$</li>
+            </ul>`
+        };
+      }
+
+      return [essay1, essay2, essay3];
+    }
+
+    // =========================================================================
+    // 5. EXAM BUILDER & STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      examNumber: 1,
+      seed: 20261001,
+      answers: {
+        p1: {}, // index 0..11 -> 0..3
+        p2: {}, // 'q1_0'..'q2_3' -> true/false
+        p3: {}, // 'p3_1'..'p3_4' -> string
+        p4Work: {}, // 'p4_1'..'p4_3' -> string
+        p4Num: {} // 'p4_1'..'p4_3' -> string
+      },
+      submitted: false,
+      showSolutions: false,
+      remainingSeconds: 45 * 60,
+      timerRunning: true,
+      history: []
+    };
+
+    let currentExam = null;
+    let timerIntervalId = null;
+
+    function buildExamFromSeed(seed) {
+      const rng = createRng(seed);
+
+      // Part I: 12 questions
+      const part1 = PART_1_SLOTS.map(function(pool, idx) {
+        const chosen = pickRandom(pool, rng);
+        return {
+          id: 'p1_' + idx,
+          index: idx + 1,
+          stem: chosen.stem,
+          svg: chosen.svg || '',
+          options: chosen.options,
+          correct: chosen.correct,
+          solution: chosen.solution
+        };
+      });
+
+      // Part II: 2 questions x 4 items
+      const b10 = pickRandom(PART_2_Q1_B10, rng);
+      const b12 = pickRandom(PART_2_Q1_B12, rng);
+      const b14 = pickRandom(PART_2_Q2_B14, rng);
+      const b16 = pickRandom(PART_2_Q2_B16, rng);
+
+      const part2 = [
+        {
+          id: 'p2_1',
+          index: 1,
+          lead: `Xét chuyển động của các vật dưới tác dụng của trọng lực (sự rơi tự do và chuyển động ném ngang, bỏ qua sức cản không khí nếu không nói khác). Trong mỗi ý a), b), c), d) sau đây, chọn <strong>Đúng</strong> hoặc <strong>Sai</strong>:`,
+          items: [
+            { key: 'a', text: b10.biet.text, ans: b10.biet.ans, explain: b10.biet.explain },
+            { key: 'b', text: b10.hieu.text, ans: b10.hieu.ans, explain: b10.hieu.explain },
+            { key: 'c', text: b12.biet.text, ans: b12.biet.ans, explain: b12.biet.explain },
+            { key: 'd', text: b12.hieu.text, ans: b12.hieu.ans, explain: b12.hieu.explain }
+          ]
+        },
+        {
+          id: 'p2_2',
+          index: 2,
+          lead: `Xét các định luật Newton về chuyển động và tương tác lực giữa các vật. Trong mỗi ý a), b), c), d) sau đây, chọn <strong>Đúng</strong> hoặc <strong>Sai</strong>:`,
+          items: [
+            { key: 'a', text: b14.biet.text, ans: b14.biet.ans, explain: b14.biet.explain },
+            { key: 'b', text: b14.hieu.text, ans: b14.hieu.ans, explain: b14.hieu.explain },
+            { key: 'c', text: b16.biet.text, ans: b16.biet.ans, explain: b16.biet.explain },
+            { key: 'd', text: b16.hieu.text, ans: b16.hieu.ans, explain: b16.hieu.explain }
+          ]
+        }
+      ];
+
+      const part3 = generatePart3(rng);
+      const part4 = generatePart4(rng);
+
+      return { part1: part1, part2: part2, part3: part3, part4: part4 };
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function renderKaTeXIn(rootEl) {
+      if (typeof renderMathInElement === 'function' && rootEl) {
+        renderMathInElement(rootEl, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING EXAM & NAVIGATOR
+    // =========================================================================
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      const badge = document.getElementById('exam-code-badge');
+      if (!container) return;
+
+      if (badge) {
+        const padded = String(appState.examNumber).padStart(2, '0');
+        badge.textContent = `ĐỀ SỐ #${padded}`;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      let html = '';
+
+      // --- PHẦN I ---
+      html += `<section class="exam-part" id="sec-part-1">
+        <div class="part-header">
+          <span class="step-badge">I</span>
+          <h2 class="part-title">Phần I. Trắc nghiệm nhiều lựa chọn (3,0 điểm)</h2>
+        </div>
+        <p class="part-subtitle">Gồm 12 câu hỏi (0,25 điểm/câu). Thí sinh chọn một phương án đúng nhất.</p>
+        <div class="question-list">`;
+
+      currentExam.part1.forEach(function(q, idx) {
+        const userChoice = appState.answers.p1[idx];
+        const isGraded = appState.submitted;
+        const isCorrect = isGraded && userChoice === q.correct;
+
+        html += `<article class="question-block" id="q-${q.id}">
+          <div class="question-meta-row">
+            <span class="question-label">Câu ${q.index}</span>
+            <span class="question-points">0,25 điểm</span>
+          </div>
+          <div class="question-stem">${q.stem}</div>
+          ${q.svg ? `<div class="diagram-box">${q.svg}</div>` : ''}
+          <div class="mcq-options">`;
+
+        q.options.forEach(function(opt, oIdx) {
+          let cls = 'option-item';
+          if (userChoice === oIdx) cls += ' is-selected';
+          if (isGraded) {
+            if (oIdx === q.correct) cls += ' is-correct';
+            else if (userChoice === oIdx && userChoice !== q.correct) cls += ' is-wrong';
+          }
+          html += `<label class="${cls}">
+            <input type="radio" name="p1_${idx}" value="${oIdx}" ${userChoice === oIdx ? 'checked' : ''} ${isGraded ? 'disabled' : ''} onchange="selectPart1(${idx}, ${oIdx})">
+            <span class="option-letter">${letters[oIdx]}.</span>
+            <span>${opt}</span>
+          </label>`;
+        });
+
+        html += `</div>`;
+        const showSol = appState.showSolutions || appState.submitted;
+        html += `<div class="solution-box ${showSol ? 'is-visible' : ''}">
+          ${isGraded ? `<div class="solution-status ${isCorrect ? 'solution-status--correct' : 'solution-status--wrong'}">
+            ${isCorrect ? 'Chính xác (+0,25 điểm)' : `Chưa chính xác (Đáp án đúng: ${letters[q.correct]})`}
+          </div>` : `<div class="solution-status solution-status--info">Đáp án đúng: ${letters[q.correct]}</div>`}
+          <div>${q.solution}</div>
+        </div></article>`;
+      });
+
+      html += `</div></section>`;
+
+      // --- PHẦN II ---
+      html += `<section class="exam-part" id="sec-part-2">
+        <div class="part-header">
+          <span class="step-badge">II</span>
+          <h2 class="part-title">Phần II. Trắc nghiệm đúng sai (2,0 điểm)</h2>
+        </div>
+        <p class="part-subtitle">Gồm 2 câu hỏi, mỗi câu gồm 4 ý a), b), c), d) (0,25 điểm/ý đúng).</p>
+        <div class="question-list">`;
+
+      currentExam.part2.forEach(function(q, qIdx) {
+        html += `<article class="question-block" id="q-${q.id}">
+          <div class="question-meta-row">
+            <span class="question-label">Câu ${q.index}</span>
+            <span class="question-points">1,00 điểm (4 ý)</span>
+          </div>
+          <div class="question-stem">${q.lead}</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Nội dung phát biểu</th>
+                <th class="tf-col">Đúng</th>
+                <th class="tf-col">Sai</th>
+              </tr>
+            </thead>
+            <tbody>`;
+
+        q.items.forEach(function(item, iIdx) {
+          const key = q.id + '_' + iIdx;
+          const userVal = appState.answers.p2[key];
+          const isGraded = appState.submitted;
+          let rowCls = 'tf-row';
+          if (isGraded) {
+            rowCls += (userVal === item.ans) ? ' is-correct' : ' is-wrong';
+          }
+          html += `<tr class="${rowCls}" id="tf-row-${key}">
+            <td><strong>${item.key})</strong> ${item.text}</td>
+            <td class="tf-col">
+              <button type="button" class="tf-choice-btn ${userVal === true ? 'is-selected' : ''}" data-tf="true" ${isGraded ? 'disabled' : ''} onclick="selectPart2('${key}', true)">Đ</button>
+            </td>
+            <td class="tf-col">
+              <button type="button" class="tf-choice-btn ${userVal === false ? 'is-selected' : ''}" data-tf="false" ${isGraded ? 'disabled' : ''} onclick="selectPart2('${key}', false)">S</button>
+            </td>
+          </tr>`;
+        });
+
+        html += `</tbody></table>`;
+        const showSol = appState.showSolutions || appState.submitted;
+        let solItems = q.items.map(function(item) {
+          return `<div style="margin-top: 0.35rem;"><strong>${item.key}) ${item.ans ? 'Đúng' : 'Sai'}:</strong> ${item.explain}</div>`;
+        }).join('');
+        html += `<div class="solution-box ${showSol ? 'is-visible' : ''}">
+          <div class="solution-status solution-status--info">Đáp án &amp; giải thích chi tiết</div>
+          ${solItems}
+        </div></article>`;
+      });
+
+      html += `</div></section>`;
+
+      // --- PHẦN III ---
+      html += `<section class="exam-part" id="sec-part-3">
+        <div class="part-header">
+          <span class="step-badge">III</span>
+          <h2 class="part-title">Phần III. Trả lời ngắn (2,0 điểm)</h2>
+        </div>
+        <p class="part-subtitle">Gồm 4 bài toán tính toán (0,50 điểm/câu). Nhập giá trị số (dùng dấu phẩy cho số thập phân).</p>
+        <div class="question-list">`;
+
+      currentExam.part3.forEach(function(q, idx) {
+        const rawVal = appState.answers.p3[q.id] || '';
+        const parsed = parseVNNumber(rawVal);
+        const isGraded = appState.submitted;
+        const isCorrect = isGraded && nearlyEqual(parsed, q.answer, q.tol);
+        let fgCls = 'field-group';
+        if (isGraded) fgCls += isCorrect ? ' is-correct' : ' is-wrong';
+
+        html += `<article class="question-block" id="q-${q.id}">
+          <div class="question-meta-row">
+            <span class="question-label">Câu ${idx + 1} — ${q.title}</span>
+            <span class="question-points">0,50 điểm</span>
+          </div>
+          <div class="question-stem">${q.stem}</div>
+          ${q.svg ? `<div class="diagram-box">${q.svg}</div>` : ''}
+          <div class="${fgCls}">
+            <label class="field-label" for="input-${q.id}">Đáp số của em</label>
+            <span class="field-hint">Nhập số nguyên hoặc số thập phân (ví dụ: ${fmtVN(q.answer)})</span>
+            <div class="input-row">
+              <input type="text" class="text-input" id="input-${q.id}" value="${rawVal}" ${isGraded ? 'disabled' : ''} oninput="inputPart3('${q.id}', this.value)">
+              <span class="unit-suffix">${q.unit}</span>
+            </div>
+          </div>`;
+
+        const showSol = appState.showSolutions || appState.submitted;
+        html += `<div class="solution-box ${showSol ? 'is-visible' : ''}">
+          ${isGraded ? `<div class="solution-status ${isCorrect ? 'solution-status--correct' : 'solution-status--wrong'}">
+            ${isCorrect ? 'Chính xác (+0,50 điểm)' : `Chưa chính xác (Đáp số đúng: ${fmtVN(q.answer)} ${q.unit})`}
+          </div>` : `<div class="solution-status solution-status--info">Đáp số: ${fmtVN(q.answer)} ${q.unit}</div>`}
+          <div>${q.solution}</div>
+        </div></article>`;
+      });
+
+      html += `</div></section>`;
+
+      // --- PHẦN IV ---
+      html += `<section class="exam-part" id="sec-part-4">
+        <div class="part-header">
+          <span class="step-badge">IV</span>
+          <h2 class="part-title">Phần IV. Tự luận tính toán (3,0 điểm)</h2>
+        </div>
+        <p class="part-subtitle">Gồm 3 câu tự luận (1,00 điểm/câu). Em trình bày lời giải vào khung bên dưới và nhập đáp số cuối cùng để hệ thống chấm tự động kết hợp đối chiếu biểu điểm.</p>
+        <div class="question-list">`;
+
+      currentExam.part4.forEach(function(q, idx) {
+        const workVal = appState.answers.p4Work[q.id] || '';
+        const numVal = appState.answers.p4Num[q.id] || '';
+        const parsed = parseVNNumber(numVal);
+        const isGraded = appState.submitted;
+        const isCorrect = isGraded && nearlyEqual(parsed, q.answer, q.tol);
+        let fgCls = 'field-group';
+        if (isGraded) fgCls += isCorrect ? ' is-correct' : ' is-wrong';
+
+        html += `<article class="question-block" id="q-${q.id}">
+          <div class="question-meta-row">
+            <span class="question-label">Câu ${idx + 1} — ${q.title}</span>
+            <span class="question-points">1,00 điểm</span>
+          </div>
+          <div class="question-stem">${q.stem}</div>
+          ${q.svg ? `<div class="diagram-box">${q.svg}</div>` : ''}
+          <div class="field-group field-group--wide">
+            <label class="field-label" for="work-${q.id}">Bài làm tự luận</label>
+            <textarea class="text-area" id="work-${q.id}" ${isGraded ? 'disabled' : ''} oninput="inputPart4Work('${q.id}', this.value)">${workVal}</textarea>
+          </div>
+          <div class="${fgCls}">
+            <label class="field-label" for="num-${q.id}">Kết quả số cuối cùng (để chấm điểm tự động)</label>
+            <span class="field-hint">Nhập giá trị số, dùng dấu phẩy cho phần thập phân</span>
+            <div class="input-row">
+              <input type="text" class="text-input" id="num-${q.id}" value="${numVal}" ${isGraded ? 'disabled' : ''} oninput="inputPart4Num('${q.id}', this.value)">
+              <span class="unit-suffix">${q.unit}</span>
+            </div>
+          </div>`;
+
+        const showSol = appState.showSolutions || appState.submitted;
+        html += `<div class="solution-box ${showSol ? 'is-visible' : ''}">
+          ${isGraded ? `<div class="solution-status ${isCorrect ? 'solution-status--correct' : 'solution-status--wrong'}">
+            ${isCorrect ? 'Đáp số chính xác (+1,00 điểm)' : `Chưa khớp đáp số đúng (${fmtVN(q.answer)} ${q.unit}). Hãy tự đối chiếu các bước trung gian theo biểu điểm dưới đây:`}
+          </div>` : `<div class="solution-status solution-status--info">Đáp số: ${fmtVN(q.answer)} ${q.unit}</div>`}
+          <div>${q.solution}</div>
+        </div></article>`;
+      });
+
+      html += `</div></section>`;
+
+      container.innerHTML = html;
+      renderKaTeXIn(container);
+      updateNavGrid();
+      updateScoreBanner();
+      updateButtonStates();
+      renderHistory();
+    }
+
+    function updateNavGrid() {
+      const nav = document.getElementById('nav-grid');
+      const countEl = document.getElementById('progress-count');
+      if (!nav || !currentExam) return;
+
+      const pills = [];
+      let answeredTotal = 0;
+
+      // 12 Part I
+      currentExam.part1.forEach(function(q, idx) {
+        const val = appState.answers.p1[idx];
+        const answered = typeof val === 'number';
+        if (answered) answeredTotal++;
+        let cls = 'nav-pill';
+        if (appState.submitted) {
+          cls += (val === q.correct) ? ' is-correct' : ' is-wrong';
+        } else if (answered) {
+          cls += ' is-answered';
+        }
+        pills.push(`<a class="${cls}" href="#q-${q.id}">I.${idx + 1}</a>`);
+      });
+
+      // 2 Part II
+      currentExam.part2.forEach(function(q, qIdx) {
+        let count = 0;
+        let correctCount = 0;
+        q.items.forEach(function(item, iIdx) {
+          const val = appState.answers.p2[q.id + '_' + iIdx];
+          if (typeof val === 'boolean') count++;
+          if (val === item.ans) correctCount++;
+        });
+        if (count === 4) answeredTotal++;
+        let cls = 'nav-pill';
+        if (appState.submitted) {
+          cls += (correctCount === 4) ? ' is-correct' : ' is-wrong';
+        } else if (count > 0) {
+          cls += ' is-answered';
+        }
+        pills.push(`<a class="${cls}" href="#q-${q.id}">II.${qIdx + 1}</a>`);
+      });
+
+      // 4 Part III
+      currentExam.part3.forEach(function(q, idx) {
+        const raw = appState.answers.p3[q.id] || '';
+        const answered = raw.trim() !== '';
+        if (answered) answeredTotal++;
+        let cls = 'nav-pill';
+        if (appState.submitted) {
+          const ok = nearlyEqual(parseVNNumber(raw), q.answer, q.tol);
+          cls += ok ? ' is-correct' : ' is-wrong';
+        } else if (answered) {
+          cls += ' is-answered';
+        }
+        pills.push(`<a class="${cls}" href="#q-${q.id}">III.${idx + 1}</a>`);
+      });
+
+      // 3 Part IV
+      currentExam.part4.forEach(function(q, idx) {
+        const raw = appState.answers.p4Num[q.id] || '';
+        const answered = raw.trim() !== '';
+        if (answered) answeredTotal++;
+        let cls = 'nav-pill';
+        if (appState.submitted) {
+          const ok = nearlyEqual(parseVNNumber(raw), q.answer, q.tol);
+          cls += ok ? ' is-correct' : ' is-wrong';
+        } else if (answered) {
+          cls += ' is-answered';
+        }
+        pills.push(`<a class="${cls}" href="#q-${q.id}">IV.${idx + 1}</a>`);
+      });
+
+      nav.innerHTML = pills.join('');
+      if (countEl) {
+        countEl.textContent = `${answeredTotal}/21`;
+      }
+    }
+
+    function computeScores() {
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+
+      currentExam.part1.forEach(function(q, idx) {
+        if (appState.answers.p1[idx] === q.correct) s1 += 0.25;
+      });
+
+      currentExam.part2.forEach(function(q) {
+        q.items.forEach(function(item, iIdx) {
+          if (appState.answers.p2[q.id + '_' + iIdx] === item.ans) s2 += 0.25;
+        });
+      });
+
+      currentExam.part3.forEach(function(q) {
+        const val = parseVNNumber(appState.answers.p3[q.id] || '');
+        if (nearlyEqual(val, q.answer, q.tol)) s3 += 0.5;
+      });
+
+      currentExam.part4.forEach(function(q) {
+        const val = parseVNNumber(appState.answers.p4Num[q.id] || '');
+        if (nearlyEqual(val, q.answer, q.tol)) s4 += 1.0;
+      });
+
+      return {
+        s1: s1,
+        s2: s2,
+        s3: s3,
+        s4: s4,
+        total: s1 + s2 + s3 + s4
+      };
+    }
+
+    function updateScoreBanner() {
+      const banner = document.getElementById('score-banner');
+      const totalEl = document.getElementById('total-score-text');
+      const fbEl = document.getElementById('score-feedback-text');
+      const brEl = document.getElementById('score-breakdown');
+      if (!banner || !totalEl || !fbEl || !brEl) return;
+
+      if (!appState.submitted) {
+        banner.classList.remove('is-visible');
+        return;
+      }
+
+      const sc = computeScores();
+      banner.classList.add('is-visible');
+      totalEl.textContent = `${fmtVN(sc.total, 2)} / 10,00 điểm`;
+
+      let fb = 'Cần ôn tập thêm các công thức cơ bản và đọc kĩ lời giải.';
+      if (sc.total >= 8.5) fb = 'Xuất sắc! Em đã nắm vững kiến thức trọng tâm học kì 1.';
+      else if (sc.total >= 7.0) fb = 'Khá tốt! Xem lại những câu sai để hoàn thiện điểm số.';
+      else if (sc.total >= 5.0) fb = 'Đạt mức trung bình. Cần rèn thêm bài tập tính toán Phần III và IV.';
+      fbEl.textContent = fb;
+
+      brEl.innerHTML = `
+        <div class="score-part-item"><span>Phần I (TN):</span><strong>${fmtVN(sc.s1, 2)} / 3,00</strong></div>
+        <div class="score-part-item"><span>Phần II (Đ/S):</span><strong>${fmtVN(sc.s2, 2)} / 2,00</strong></div>
+        <div class="score-part-item"><span>Phần III (Ngắn):</span><strong>${fmtVN(sc.s3, 2)} / 2,00</strong></div>
+        <div class="score-part-item"><span>Phần IV (Tự luận):</span><strong>${fmtVN(sc.s4, 2)} / 3,00</strong></div>
+      `;
+    }
+
+    function updateButtonStates() {
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnSol = document.getElementById('btn-toggle-solutions');
+      if (btnSubmit) {
+        btnSubmit.disabled = appState.submitted;
+        btnSubmit.textContent = appState.submitted ? 'Đã nộp bài' : 'Nộp bài & Chấm điểm';
+      }
+      if (btnSol) {
+        btnSol.textContent = (appState.showSolutions || appState.submitted)
+          ? 'Ẩn lời giải chi tiết'
+          : 'Hiện lời giải chi tiết';
+        btnSol.disabled = appState.submitted;
+      }
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      if (!list) return;
+      if (!appState.history || appState.history.length === 0) {
+        list.innerHTML = `<span style="color: var(--on-surface-variant);">Chưa có lượt nộp bài nào.</span>`;
+        return;
+      }
+      list.innerHTML = appState.history.slice(-6).reverse().map(function(h) {
+        return `<div class="history-row">
+          <span>Đề #${String(h.examNumber).padStart(2, '0')}</span>
+          <strong>${fmtVN(h.score, 2)} đ</strong>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. USER INTERACTION HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function showNotice(msg) {
+      const el = document.getElementById('inline-notice');
+      if (!el) return;
+      if (!msg) {
+        el.classList.remove('is-visible');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.classList.add('is-visible');
+    }
+
+    function selectPart1(idx, optIdx) {
+      if (appState.submitted) return;
+      appState.answers.p1[idx] = optIdx;
+      const qEl = document.getElementById('q-p1_' + idx);
+      if (qEl) {
+        const labels = qEl.querySelectorAll('.option-item');
+        labels.forEach(function(lbl, i) {
+          lbl.classList.toggle('is-selected', i === optIdx);
+        });
+      }
+      updateNavGrid();
+      persistState();
+    }
+
+    function selectPart2(key, val) {
+      if (appState.submitted) return;
+      appState.answers.p2[key] = val;
+      const row = document.getElementById('tf-row-' + key);
+      if (row) {
+        const btns = row.querySelectorAll('.tf-choice-btn');
+        btns.forEach(function(b) {
+          b.classList.toggle('is-selected', b.dataset.tf === String(val));
+        });
+      }
+      updateNavGrid();
+      persistState();
+    }
+
+    function inputPart3(id, val) {
+      if (appState.submitted) return;
+      appState.answers.p3[id] = val;
+      updateNavGrid();
+      persistState();
+    }
+
+    function inputPart4Work(id, val) {
+      if (appState.submitted) return;
+      appState.answers.p4Work[id] = val;
+      persistState();
+    }
+
+    function inputPart4Num(id, val) {
+      if (appState.submitted) return;
+      appState.answers.p4Num[id] = val;
+      updateNavGrid();
+      persistState();
+    }
+
+    function handleSubmitExam() {
+      if (appState.submitted) return;
+      appState.submitted = true;
+      appState.showSolutions = true;
+      appState.timerRunning = false;
+      const sc = computeScores();
+      appState.history.push({
+        examNumber: appState.examNumber,
+        score: sc.total
+      });
+      showNotice('');
+      renderExam();
+      updateTimerDisplay();
+      persistState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleToggleSolutions() {
+      appState.showSolutions = !appState.showSolutions;
+      renderExam();
+      persistState();
+    }
+
+    function handleNewExam(btn) {
+      showNotice('');
+      appState.examNumber += 1;
+      appState.seed = Math.floor(Date.now() % 100000000) + appState.examNumber * 7919;
+      appState.answers = { p1: {}, p2: {}, p3: {}, p4Work: {}, p4Num: {} };
+      appState.submitted = false;
+      appState.showSolutions = false;
+      appState.remainingSeconds = 45 * 60;
+      appState.timerRunning = true;
+      if (btn) btn.dataset.armed = 'false';
+      const resetBtn = document.getElementById('btn-reset');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = 'Làm lại đề này';
+      }
+      currentExam = buildExamFromSeed(appState.seed);
+      renderExam();
+      updateTimerDisplay();
+      persistState();
+    }
+
+    function handleResetAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Nhấn lần nữa để xác nhận xóa bài làm';
+        showNotice('Nhấn lại nút "Làm lại đề này" để xác nhận xóa toàn bộ đáp án hiện tại.');
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Làm lại đề này';
+      }
+      showNotice('');
+      appState.answers = { p1: {}, p2: {}, p3: {}, p4Work: {}, p4Num: {} };
+      appState.submitted = false;
+      appState.showSolutions = false;
+      appState.remainingSeconds = 45 * 60;
+      appState.timerRunning = true;
+      renderExam();
+      updateTimerDisplay();
+      persistState();
+    }
+
+    // =========================================================================
+    // 8. TIMER CONTROLS
+    // =========================================================================
+    function updateTimerDisplay() {
+      const el = document.getElementById('timer-display');
+      const btn = document.getElementById('btn-timer-toggle');
+      if (el) {
+        const mins = Math.floor(appState.remainingSeconds / 60);
+        const secs = appState.remainingSeconds % 60;
+        el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        el.classList.toggle('is-low', appState.remainingSeconds <= 300);
+      }
+      if (btn) {
+        btn.textContent = appState.timerRunning ? 'Tạm dừng' : 'Tiếp tục';
+      }
+    }
+
+    function toggleTimer() {
+      if (appState.submitted) return;
+      appState.timerRunning = !appState.timerRunning;
+      updateTimerDisplay();
+      persistState();
+    }
+
+    function resetTimer() {
+      if (appState.submitted) return;
+      appState.remainingSeconds = 45 * 60;
+      appState.timerRunning = true;
+      updateTimerDisplay();
+      persistState();
+    }
+
+    function startTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(function() {
+        if (!appState.timerRunning || appState.submitted) return;
+        if (appState.remainingSeconds > 0) {
+          appState.remainingSeconds -= 1;
+          updateTimerDisplay();
+          if (appState.remainingSeconds === 0) {
+            showNotice('Đã hết thời gian 45 phút! Em hãy nhấn "Nộp bài & Chấm điểm" để xem kết quả.');
+            appState.timerRunning = false;
+            updateTimerDisplay();
+          }
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION WITH NOTEBOOK APP API
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object' && typeof saved.seed === 'number') {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {}
+      }
+
+      currentExam = buildExamFromSeed(appState.seed);
+      renderExam();
+      updateTimerDisplay();
+      startTimerLoop();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
